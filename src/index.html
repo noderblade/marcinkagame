@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="@@CSP@@" />
+    <meta name="theme-color" content="#101f1d" />
+    <meta
+      name="description"
+      content="Marcinka i Drzewiec. Trzynaście przygód z Marcinką. Zbieraj owoce, poznawaj litery, dodawaj i wyhoduj Drzewca nad jeziorem."
+    />
+    <title>Marcinka i Drzewiec — Owocowa Polana</title>
+    @@HEAD@@
+    <script>
+      @@DISPLAY@@
+    </script>
+    <style>
+      @@STYLES@@
+    </style>
+  </head>
+  <body>
+    <div id="screenPlane">
+      <div id="screenContent">
+        <main class="boot" id="boot" aria-labelledby="boottitle">
+          <section class="bootcard" aria-busy="true" id="bootcard">
+            <div class="bootbody">
+              <h1 id="boottitle">Marcinka i Drzewiec</h1>
+              <div class="bootline">
+                <strong id="bootphase" aria-live="polite">Ładowanie gry…</strong>
+                <span id="bootpercent">0%</span>
+              </div>
+              <progress id="bootbar" value="0" max="100" aria-label="Postęp ładowania gry"></progress>
+              <div class="bootbottom">
+                <span id="bootdetail">Chwileczkę…</span>
+                <button id="tryagain" class="tool" type="button" hidden>Spróbuj ponownie</button>
+              </div>
+            </div>
+            <img
+              class="bootart"
+              src="data:image/webp;base64,@@BOOT_ART@@"
+              alt=""
+              width="336"
+              height="116"
+            />
+          </section>
+        </main>
+        <div class="shell" id="app" hidden>
+          <header class="topbar">
+            <div class="brand">
+              <span class="mark"><img class="pix" data-art="acorn" alt="" /></span>
+              Owocowa Polana
+            </div>
+            <div class="toolset">
+              <button class="tool" id="installapp" type="button" hidden>Zainstaluj grę</button>
+              <button
+                class="tool"
+                id="music"
+                type="button"
+                aria-pressed="false"
+                title="Włącz muzykę (N)"
+              >
+                <img class="pix" id="musicicon" data-art="music" alt="" />
+                <span class="toolLabel" id="musicword">Włącz muzykę</span>
+              </button>
+              <button
+                class="tool"
+                id="sound"
+                type="button"
+                aria-pressed="true"
+                title="Wyłącz efekty dźwiękowe"
+              >
+                <img class="pix" id="soundicon" data-art="sound" alt="" />
+                <span class="toolLabel">Efekty</span>
+              </button>
+              <button
+                class="tool"
+                id="mixer"
+                type="button"
+                title="Głośność muzyki i efektów"
+                aria-label="Głośność muzyki i efektów"
+              >
+                <img class="pix" data-art="mixer" alt="" />
+                <span class="toolLabel">Głośność</span>
+              </button>
+              <button
+                class="tool"
+                id="full"
+                type="button"
+                title="Pełny ekran (F)"
+                aria-label="Pełny ekran"
+              >
+                <img class="pix" data-art="full" alt="" />
+              </button>
+            </div>
+          </header>
+          <main>
+            <div id="home">
+              <section class="hero" aria-labelledby="title">
+                <img class="heroart" id="heroimage" alt="" />
+                <div class="heroshade"></div>
+                <div class="motes" aria-hidden="true"></div>
+                <i class="corner tl"></i>
+                <i class="corner tr"></i>
+                <i class="corner bl"></i>
+                <i class="corner br"></i>
+                <div class="herocopy">
+                  <h1 id="title">
+                    Marcinka i
+                    <span>Drzewiec</span>
+                  </h1>
+                  <p>
+                    Pomóż Marcince napełnić koszyk. Drzewiec wypatruje jej spomiędzy gałęzi i uśmiecha
+                    się za każdym razem, gdy coś złapie.
+                  </p>
+                  <div class="heroactions">
+                    <button class="btn primary" id="start" type="button">
+                      <img class="pix" data-art="play" alt="" />
+                      Zagraj
+                    </button>
+                    <button class="btn secondary" id="help" type="button">
+                      <img class="pix" data-art="book" alt="" />
+                      Jak grać?
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section class="seasons" id="boards" aria-labelledby="seasonheading">
+                <div class="seasonhead">
+                  <h2 id="seasonheading">Wybierz planszę</h2>
+                  <span class="collection">
+                    <img class="pix" data-art="wreath" alt="" />
+                    <span id="collection"></span>
+                  </span>
+                </div>
+                <div id="boardgrid" role="group" aria-label="Wszystkie plansze"></div>
+              </section>
+              <div class="menufoot">
+                <div class="legend">
+                  <span class="footgroup">
+                    <span class="keygroup">
+                      <kbd>←</kbd>
+                      <kbd>→</kbd>
+                    </span>
+                    lub
+                    <span class="keygroup">
+                      <kbd>A</kbd>
+                      <kbd>D</kbd>
+                    </span>
+                    ruch
+                  </span>
+                  <i class="sep"></i>
+                  <span class="footgroup">
+                    <img class="pix" data-art="mouse" alt="" />
+                    Mysz lub dotyk
+                  </span>
+                  <i class="sep keysExtra"></i>
+                  <span class="footgroup keysExtra">
+                    <kbd>P</kbd>
+                    Pauza
+                  </span>
+                </div>
+                <div class="appactions">
+                  <span class="pwaneed" id="offlineStatus" role="status" hidden></span>
+                  <button class="btn primary" id="startChoice" type="button">
+                    <img class="pix" data-art="play" alt="" />
+                    <span id="playChoice">Zagraj</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <section class="gamewrap" id="game" aria-label="Gra na polanie" hidden>
+              <div class="gameframe">
+                <div class="hud">
+                  <div class="seasontitle">
+                    <img class="pix" id="seasonicon" alt="" />
+                    <div class="seasonmeta">
+                      <span class="micro" id="levelname"></span>
+                      <strong id="seasonname"></strong>
+                    </div>
+                  </div>
+                  <div class="stat">
+                    <img class="pix" id="goalIcon" data-art="basket" alt="" />
+                    <div>
+                      <span class="micro" id="goalLabel">Koszyk</span>
+                      <strong id="collected">0 / 8</strong>
+                    </div>
+                  </div>
+                  <div class="stat">
+                    <div>
+                      <span class="micro" id="moodLabel">Nastrój Drzewca</span>
+                      <div class="hearts" id="hearts" role="img"></div>
+                    </div>
+                  </div>
+                  <div class="stat">
+                    <div>
+                      <span class="micro" id="pointsLabel">Punkty</span>
+                      <strong id="points">0</strong>
+                    </div>
+                  </div>
+                  <button class="tool" type="button" id="pause" title="Pauza (P)" aria-label="Pauza">
+                    <img class="pix" data-art="pause" alt="" />
+                    <span class="toolLabel">Pauza</span>
+                  </button>
+                </div>
+                <div class="world" id="world">
+                  <div id="worldCamera">
+                    <canvas id="landscape" width="1000" height="500" aria-hidden="true"></canvas>
+                    <canvas
+                      id="scene"
+                      width="1000"
+                      height="500"
+                      tabindex="0"
+                      aria-label="Polana. Poruszaj koszykiem Marcinki strzałkami, klawiszami A i D, myszą lub dotykiem."
+                    >
+                      Twoja przeglądarka musi obsługiwać Canvas.
+                    </canvas>
+                  </div>
+                  <div class="toast" id="toast" hidden></div>
+                </div>
+                <div class="stagefoot">
+                  <div class="trail" id="trail">
+                    <img class="pix" id="seasonhinticon" alt="" />
+                    <span id="seasonhint"></span>
+                  </div>
+                  <div class="winterkey" id="winterkey" aria-label="Zimowe znaleziska" hidden>
+                    <span>
+                      <img class="pix" data-art="ice" alt="" />
+                      Lodowe jabłko +15
+                    </span>
+                    <span>
+                      <img class="pix" data-art="icicle" alt="" />
+                      Sopel · mróz na 10 s
+                    </span>
+                    <span>
+                      <img class="pix" data-art="bluecap" alt="" />
+                      Grzybek · wesoły zawrót głowy
+                    </span>
+                  </div>
+                  <div class="jumptools" id="jumptools" hidden>
+                    <span id="sweets" aria-live="off" hidden></span>
+                    <span id="rainmeter" class="rainmeter" hidden>
+                      <span class="leafmeter" aria-hidden="true" id="leafmeter">
+                        <img class="pix" data-art="leafAmber" alt="" />
+                        <img class="pix" data-art="leafGreen" alt="" />
+                        <img class="pix" data-art="leafAmber" alt="" />
+                      </span>
+                      <span id="leafstatus" role="status"></span>
+                    </span>
+                    <button
+                      type="button"
+                      class="tool"
+                      id="jump"
+                      aria-label="Skok Marcinki"
+                      title="Skok (spacja lub ↑)"
+                    >
+                      ↑ Skok
+                    </button>
+                  </div>
+                  <span class="footgroup desktopHelp">
+                    <kbd>←</kbd>
+                    <kbd>→</kbd>
+                    lub mysz
+                  </span>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+      <div class="scrim" id="scrim" hidden>
+        <section
+          class="dialog"
+          id="dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dlgtitle"
+        ></section>
+      </div>
+      <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+      <noscript>Włącz JavaScript w przeglądarce, aby zagrać.</noscript>
+    </div>
+    @@CARTRIDGE@@
+    <script>
+      "use strict";
+      const packageInfo=@@MEDIA_INFO@@;
+      const pwaBuild=@@PWA_BUILD@@;
+      @@GAME@@
+    </script>
+  </body>
+</html>

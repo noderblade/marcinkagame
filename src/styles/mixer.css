@@ -1,0 +1,42 @@
+.volume-rows {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 19px;
+  text-align: left;
+}
+.volume-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 8px 13px 5px;
+  border: 1px solid #60765c;
+  border-radius: 5px;
+  background: #1c3028;
+}
+.volume-row label {
+  font-weight: 650;
+  color: #f4edcf;
+}
+.volume-row output {
+  color: #ffd17d;
+  font-variant-numeric: tabular-nums;
+}
+.volume-row input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: #f8c46d;
+  cursor: pointer;
+}
+.volume-row input:focus-visible {
+  outline: 2px solid #ffe18c;
+  outline-offset: 1px;
+}
+.phone-wide .volume-rows {
+  gap: 6px;
+  margin: 9px 0;
+}
+.phone-wide .volume-row {
+  padding: 5px 10px 0;
+}

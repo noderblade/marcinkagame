@@ -1,0 +1,293 @@
+.virtual-landscape,
+.virtual-landscape body {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+}
+.virtual-landscape #screenPlane {
+  position: fixed;
+  top: 0;
+  left: var(--play-height);
+  width: var(--play-width);
+  height: var(--play-height);
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+  overflow: hidden;
+  background: #142822;
+}
+.virtual-landscape #screenContent {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.virtual-landscape .scrim {
+  position: absolute;
+}
+.phone-wide .boot {
+  min-height: var(--play-height);
+  padding: 10px;
+}
+.phone-wide .bootart {
+  height: clamp(64px, 19vh, 105px);
+}
+.phone-wide .bootbody {
+  padding: 10px 20px 13px;
+}
+.phone-wide .bootbody h1 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+.phone-wide .shell {
+  width: min(calc(100% - 28px), 1100px);
+  margin: auto;
+}
+.phone-wide .topbar {
+  height: 44px;
+}
+.phone-wide .toolset .toolLabel {
+  display: none;
+}
+.phone-wide .hero {
+  display: flex;
+  align-items: center;
+  height: auto;
+  aspect-ratio: 2.9;
+  min-height: 164px;
+  max-height: 305px;
+}
+.phone-wide .heroart {
+  width: 100%;
+  height: 100%;
+  object-position: 63% 52%;
+}
+.phone-wide .heroshade {
+  background: linear-gradient(90deg, #092222ed, #112c28ae 37%, transparent 72%);
+}
+.phone-wide .herocopy {
+  width: 54%;
+  padding: 11px 18px;
+}
+.phone-wide .herocopy h1 {
+  font-size: clamp(23px, 4vw, 42px);
+  line-height: 1.05;
+  margin: 5px 0 6px;
+}
+.phone-wide .herocopy h1 span {
+  display: block;
+}
+.phone-wide .herocopy p {
+  font-size: 12px;
+  line-height: 1.25;
+}
+.phone-wide .heroactions {
+  margin-top: 8px;
+}
+.phone-wide .heroactions .btn {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 1px 12px;
+}
+.phone-wide #boardgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.phone-wide .seasons {
+  margin-top: 16px;
+}
+.phone-wide .cardfoot {
+  min-height: 42px;
+  padding: 6px 8px;
+}
+.phone-wide .cardtext strong {
+  font-size: 16px;
+}
+.phone-wide .cardtext small {
+  font-size: 11px;
+}
+.phone-wide .cardfoot .seasonicon {
+  width: 25px;
+  height: 25px;
+  margin-right: 6px;
+}
+.phone-wide .cardfoot .seasonicon img {
+  width: 22px;
+  height: 22px;
+}
+.phone-wide .menufoot {
+  margin: 12px 0 18px;
+  flex-wrap: wrap;
+}
+.phone-wide .menufoot .legend {
+  display: none;
+}
+.phone-wide .appactions {
+  margin-left: auto;
+}
+.phone-wide body.playing .topbar {
+  display: none;
+}
+.phone-wide body.playing .shell {
+  width: min(100%, calc(var(--play-height) * 2 - 8px));
+  padding: 0;
+}
+.phone-wide body.playing .gamewrap {
+  max-width: 100%;
+  margin: 0;
+}
+.phone-wide .world::before {
+  padding-top: 50%;
+}
+.phone-wide .hud {
+  min-height: 36px;
+  gap: 5px;
+  padding: 2px 7px;
+}
+.phone-wide .hud .tool {
+  min-width: 32px;
+  height: 30px;
+}
+.phone-wide .hud .stat > .pix,
+.phone-wide .hud .seasontitle > .pix,
+.phone-wide .hud .toolLabel,
+.phone-wide .stagefoot .desktopHelp {
+  display: none;
+}
+.phone-wide .hud .micro {
+  font-size: 8px;
+  line-height: 1;
+}
+.phone-wide .hud .stat strong {
+  font-size: 14px;
+  margin-top: 0;
+}
+.phone-wide .hud .stat {
+  line-height: 1;
+}
+.phone-wide .seasontitle {
+  gap: 3px;
+}
+.phone-wide .seasonmeta strong {
+  font-size: 15px;
+}
+.phone-wide .stagefoot {
+  min-height: 40px;
+  padding: 3px 6px;
+  justify-content: center;
+  font-size: 11px;
+  gap: 3px 7px;
+}
+.phone-wide .stagefoot .trail {
+  gap: 3px;
+}
+.phone-wide #game.jumpstage .stagefoot .trail {
+  display: none;
+}
+.phone-wide .jumptools .tool {
+  height: 36px;
+  min-width: 72px;
+}
+.phone-wide .dialog {
+  max-height: calc(var(--play-height) - 16px);
+  padding: 14px 23px;
+}
+.phone-wide .dialog h2 {
+  font-size: 20px;
+  margin: 3px 0 7px;
+}
+.phone-wide .dlgicon {
+  height: 28px;
+  width: 30px;
+  margin: 0;
+}
+.phone-wide .dlgicon .pix {
+  width: 25px;
+  height: 25px;
+}
+.phone-wide .dialogactions {
+  margin-top: 10px;
+}
+.phone-wide .dialogactions .btn {
+  min-height: 35px;
+}
+.phone-wide .dialogactions > .btn + .btn {
+  margin-top: 7px;
+}
+/* On a phone, keep the entire path visible and leave its touch surface clear. */
+.phone-wide .gameframe .hud {
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  left: 6px;
+  right: 6px;
+  min-height: 31px;
+  border: 1px solid #7997719c;
+  border-radius: 5px;
+  background: #192f27e6;
+  pointer-events: none;
+}
+.phone-wide .hud #pause,
+.phone-wide #jump {
+  pointer-events: auto;
+}
+.phone-wide .stagefoot {
+  position: absolute;
+  z-index: 3;
+  bottom: 3px;
+  left: 5px;
+  right: 5px;
+  min-height: 0;
+  padding: 0;
+  justify-content: flex-end;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.phone-wide .stagefoot .jumptools,
+.phone-wide .stagefoot .trail,
+.phone-wide .stagefoot .winterkey {
+  padding: 2px 6px;
+  border: 1px solid #899a77aa;
+  border-radius: 5px;
+  background: #192f27e8;
+}
+.phone-wide .stagefoot .jumptools {
+  padding-right: 2px;
+}
+.phone-wide .jumptools .tool {
+  height: 39px;
+  min-width: 73px;
+}
+.phone-wide .toast {
+  top: 14%;
+  font-size: 11px;
+}
+.phone-wide {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+.virtual-landscape {
+  --safe-top: env(safe-area-inset-right, 0px);
+  --safe-right: env(safe-area-inset-bottom, 0px);
+  --safe-bottom: env(safe-area-inset-left, 0px);
+  --safe-left: env(safe-area-inset-top, 0px);
+}
+.phone-wide .gameframe .hud {
+  top: max(4px, var(--safe-top));
+  left: max(6px, var(--safe-left));
+  right: max(6px, var(--safe-right));
+}
+.phone-wide .stagefoot {
+  right: max(5px, var(--safe-right));
+  bottom: max(3px, var(--safe-bottom));
+}
+.phone-wide .topbar {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.installed-game.phone-wide .topbar {
+  margin-top: var(--safe-top);
+}

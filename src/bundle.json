@@ -1,0 +1,32 @@
+{
+  "styles": [
+    "styles/game.css",
+    "styles/boards.css",
+    "styles/mobile.css",
+    "styles/mixer.css",
+    "styles/garden.css"
+  ],
+  "scripts": [
+    "pwa/client.js",
+    "platform/media.js",
+    "render/pixel-art.js",
+    "audio/mixer.js",
+    "levels/catalog.js",
+    "game/state.js",
+    "game/harvest.js",
+    "game/update.js",
+    "levels/festivals.js",
+    "render/scene.js",
+    "render/festivals.js",
+    "levels/rainstorm.js",
+    "levels/transylvania.js",
+    "levels/letters.js",
+    "levels/numbers.js",
+    "levels/garden.js",
+    "render/garden.js",
+    "ui/menu.js",
+    "ui/dialogs.js",
+    "ui/controls.js",
+    "main.js"
+  ]
+}

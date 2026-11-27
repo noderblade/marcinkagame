@@ -1,0 +1,269 @@
+.boot {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.bootcard {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 465px);
+  overflow: hidden;
+  border: 1px solid #87966d;
+  border-radius: 8px;
+  background: #21372c;
+  box-shadow:
+    0 5px 0 #0b1d17,
+    0 14px 50px #071b1799;
+}
+.bootart {
+  order: -1;
+  width: 100%;
+  height: clamp(108px, 20vh, 152px);
+  display: block;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border-bottom: 1px solid #7d895e;
+}
+.bootbody {
+  padding: 19px 25px 21px;
+}
+.bootbody h1 {
+  font:
+    700 clamp(24px, 5vw, 32px) / 1.2 Georgia,
+    serif;
+  color: #fff1cf;
+  letter-spacing: -0.025em;
+  margin: 0 0 17px;
+  text-shadow: none;
+}
+.bootline,
+.bootbottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bootline {
+  font-size: 14px;
+  color: #f2e9cb;
+}
+.bootline span {
+  font-variant-numeric: tabular-nums;
+  color: #ffcf75;
+}
+.bootbottom {
+  min-height: 21px;
+  margin-top: 5px;
+}
+.bootbottom span {
+  color: #c6d4bb;
+  font-size: 12px;
+}
+.bootbottom .tool {
+  white-space: nowrap;
+}
+#bootbar {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 11px;
+  margin: 9px 0;
+  border: 1px solid #6c7d60;
+  border-radius: 3px;
+  background: #112820;
+  overflow: hidden;
+  color: #ffd079;
+}
+#bootbar::-webkit-progress-bar {
+  background: #112820;
+}
+#bootbar::-webkit-progress-value {
+  background: #ffd079;
+}
+#bootbar::-moz-progress-bar {
+  background: #ffd079;
+}
+.dialog .tunecredit {
+  font-size: 13px;
+  color: #e1c989;
+  margin-top: 6px;
+}
+/* Every board uses the same in-game camera and the same card. */
+#boardgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#boardgrid .card {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 7px;
+}
+#boardgrid .cardscene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720/282;
+  object-fit: cover;
+  border-bottom: 1px solid #536857;
+}
+.cardfoot {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  min-height: 58px;
+}
+.cardfoot .seasonicon {
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+}
+.cardfoot .seasonicon img {
+  width: 28px;
+  height: 28px;
+}
+#boardgrid .pickmark {
+  width: 17px;
+  height: 17px;
+  background: #172920d9;
+  border: 1px solid #e6ddbbbd;
+  box-shadow: 0 1px 3px #163126;
+}
+#boardgrid .card[aria-pressed="true"] .pickmark {
+  background: var(--c);
+  border-color: #fff1c4;
+}
+#boardgrid .card[aria-pressed="true"] .pickmark::after {
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border-width: 0 2px 2px 0;
+}
+.card[data-index="8"] {
+  --c: #9dcbd1;
+  --tile: #344b49;
+  --bg: #263938;
+}
+.card[data-index="9"] {
+  --c: #dfb0ed;
+  --tile: #4c324c;
+  --bg: #322637;
+}
+.card[data-index="10"] {
+  --c: #ffbdda;
+  --tile: #603f58;
+  --bg: #412e40;
+}
+.card[data-index="11"] {
+  --c: #a3ffe3;
+  --tile: #244957;
+  --bg: #193a42;
+}
+.dlgrow a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#points.lastseconds {
+  color: #ffca82;
+}
+@media (min-width: 1080px) {
+  #boardgrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cardfoot {
+    padding: 9px 10px;
+    min-height: 61px;
+  }
+  .cardfoot .seasonicon {
+    margin-right: 8px;
+  }
+}
+.jumptools,
+.rainmeter,
+.leafmeter,
+.appactions {
+  display: flex;
+  align-items: center;
+}
+.jumptools {
+  gap: 10px;
+  font-weight: 700;
+  color: #ffdbc9;
+}
+.jumptools .tool {
+  height: 36px;
+  padding: 0 14px;
+}
+.rainmeter {
+  gap: 5px;
+  color: #dbdfc2;
+}
+.leafmeter {
+  margin-right: 3px;
+}
+.leafmeter img {
+  width: 14px;
+  height: 17px;
+  opacity: 0.24;
+  filter: grayscale(1);
+}
+.leafmeter img.filled {
+  opacity: 1;
+  filter: none;
+}
+.clogged .rainmeter {
+  color: #ffcc84;
+}
+.clogged .tool {
+  border-color: #e5ac6b;
+  background: #694c30;
+}
+.appactions {
+  gap: 10px;
+}
+.pwaneed {
+  color: #c4cfb1;
+  font-size: 12px;
+}
+.appactions .tool {
+  white-space: nowrap;
+}
+#screenContent {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  #boardgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .cardfoot {
+    padding: 7px;
+    min-height: 45px;
+  }
+  .cardfoot .seasonicon {
+    width: 26px;
+    height: 26px;
+    margin-right: 6px;
+  }
+  .cardfoot .seasonicon img {
+    width: 22px;
+    height: 22px;
+  }
+  .appactions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .leafmeter img {
+    width: 12px;
+  }
+}

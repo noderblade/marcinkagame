@@ -1,0 +1,12 @@
+{
+  "dataset": "FLEURS",
+  "locale": "pl_pl",
+  "split": "train",
+  "sentence_id": 856,
+  "file": "4363649888720309497.wav",
+  "sample_rate": 16000,
+  "start_sample": 62056,
+  "end_sample": 71440,
+  "license": "CC-BY-4.0",
+  "source": "https://huggingface.co/datasets/google/fleurs/tree/main/data/pl_pl"
+}

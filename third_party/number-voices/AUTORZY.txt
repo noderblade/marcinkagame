@@ -1,0 +1,33 @@
+Marcinka i Drzewiec — polskie nagrania Laboratorium cyfr
+
+Liczby od 0 do 18 i „równa się” czyta Magdalena Rostkowska. Oryginały pochodzą
+z polskiej wersji GCompris. Liczby są w katalogu liczby/, a „równa się” w znaki/.
+Nagrania © Magdalena Rostkowska, 2015. GPL-3.0-or-later. Tekst licencji zawiera
+plik COPYING. W źródłach GCompris są to pliki alphabet/U0030.ogg – U0039.ogg,
+alphabet/10.ogg – 18.ogg oraz misc/equal.ogg.
+https://github.com/KDE/gcompris-data/tree/master/voices/pl
+https://github.com/KDE/gcompris-data/blob/master/voices/LICENSE
+
+Słowo „plus” wypowiada lektorka polskiej części zbioru FLEURS (Google, Conneau
+i współautorzy, 2022). Użyto nagrania 4363649888720309497.wav, zdania 856
+w sekcji train (pl_pl). Katalog fleurs/ zawiera oryginalne nagranie,
+dokładne granice słowa w pliku fragment.json i licencję CC BY 4.0.
+Słowo wycięto, wyrównano jego głośność, wygładzono brzegi i dopasowano
+częstotliwość próbkowania.
+https://huggingface.co/datasets/google/fleurs
+https://creativecommons.org/licenses/by/4.0/
+
+Skrypt zloz_nagrania.py, układ nagrań i montaż (2026) są udostępnione na
+GPL-3.0-or-later. Do nagrań źródłowych stosują się powyższe licencje.
+Dla liczb i „równa się” dopasowano tempo, głośność i odstępy. Gra odtwarza
+najpierw pierwszą cyfrę, potem „plus” z drugą cyfrą, a na koniec „równa się”
+z sumą.
+
+Aby odtworzyć montaż, uruchom w katalogu tych źródeł (Python 3 i FFmpeg
+z libmp3lame):
+
+    python zloz_nagrania.py wynik 8 5
+
+W katalogu wynik/ powstaną nagrania słów, dziesięć drugich składników,
+dziewiętnaście wyników i próbka wybranego działania. Obie cyfry wybiera się
+z zakresu od 0 do 9.

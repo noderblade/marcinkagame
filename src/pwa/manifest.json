@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "lang": "pl",
+  "name": "Marcinka i Drzewiec",
+  "short_name": "Marcinka",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#142822",
+  "theme_color": "#142822",
+  "description": "Trzynaście plansz z Marcinką i Drzewcem. Zbieraj owoce, poznawaj litery i cyfry, porównuj zbiory i wyhoduj Drzewca nad jeziorem.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
