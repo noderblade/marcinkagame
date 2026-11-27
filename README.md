@@ -1,0 +1,83 @@
+# Marcinka i Drzewiec
+
+![Marcinka carrying a basket under the smiling tree spirit](assets/art/interface/cover.webp)
+
+Marcinka runs under the branches of Drzewiec, a tree spirit who follows her with his eyes. Catch a falling apple and he grins. Let several roll away and his smile fades. This Polish-language game for children starts with a basket of fruit and grows into thirteen short adventures with music, spoken letters and arithmetic.
+
+## The idea
+
+Children can read the tree’s face before they can read the instructions. A swaying branch shows where to run, and a streak of catches makes the basket wider. Each board introduces a different use for familiar controls. A jump that shakes leaves from the basket in a storm can knock sweets from a birthday piñata.
+
+The learning boards give each action a voice. In the number lab, a child who catches an 8 hears *osiem*. Catching a 5 adds *plus pięć*, followed by *równa się trzynaście*. In the garden, choosing the larger or smaller group of objects decides where Marcinka pours her water.
+
+## Build and play
+
+The game builds with Python 3.10 or newer and its standard library. The illustrations, recordings, music and font are included in this repository. Run the commands from the project root.
+
+| Target | Linux | Windows | Output |
+| --- | --- | --- | --- |
+| Standalone | `python3 scripts/build.py standalone` | `py -3 scripts/build.py standalone` | `dist/standalone/Marcinka.html` |
+| Static web and PWA | `python3 scripts/build.py web` | `py -3 scripts/build.py web` | `dist/web/` |
+| Both | `python3 scripts/build.py` | `py -3 scripts/build.py` | Both directories |
+
+Double-click **`dist/standalone/Marcinka.html`** to play offline. For a local preview of the web build, run the following command and open [the game on localhost](http://127.0.0.1:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/web
+```
+
+On Windows, use `py -3` in place of `python3`. In the web version, **Gotowa offline** in the menu means the game has finished saving its offline copy.
+
+## Boards
+
+| Board | What to do |
+| --- | --- |
+| **Wiosna** · Spring | Learn to follow a swaying branch and catch eight pieces of fruit. Watch for a golden apple. |
+| **Lato** · Summer | Catch ten pieces of fruit. Cherries sometimes fall in pairs from one branch. |
+| **Jesień** · Autumn | Follow the wind and the landing marker to gather twelve pieces of fruit. |
+| **Zima** · Winter | Gather fourteen icy apples. An icicle freezes Marcinka for ten seconds while the apples keep falling. Blue mushrooms make Drzewiec happy and dizzy. |
+| **Sylwester** · New Year’s Eve | Catch fireworks and confetti bombs. Drzewiec watches the rockets, and a dropped bomb sends Marcinka to the edge of the clearing. |
+| **Urodziny** · Birthday | Collect presents and teddy bears. Jump at the piñata to release sweets. Too many sweets make Drzewiec queasy. |
+| **Halloween** | Catch pumpkins and spiders in the candlelight. Escaped spiders scurry harmlessly across the ground. |
+| **Święta** · Christmas | Catch ornaments and presents from a decorated fir. Catch a falling star to light up its eyes, or watch it tear up when a star falls. |
+| **Burza** · Rainstorm | Gather twelve walnuts. Three wet leaves clog the basket. Jump to shake them out. |
+| **Transylvania** | Catch as many mushrooms as possible in sixty seconds. Earthquakes and lightning shake loose waves of six colours. |
+| **Kraina literek** · Letter Land | Catch all 32 letters of the Polish alphabet. Drzewiec says each one. Tap his face or press **R** to hear it again. |
+| **Laboratorium cyfr** · Number Lab | Catch digits from 0 to 9 in pairs. A narrator reads each addition as you catch it, and Marcinka shows the equation in a speech bubble. Complete ten sums. |
+| **Ogród Drzewca** · Drzewiec’s Garden | Fill the watering can at the lake. At the sapling, choose which box has more or fewer objects. A wrong answer spills the water beside the roots. Twenty successful waterings awaken Drzewiec with a dance, fireworks and a fanfare. The round ends with the correct and incorrect answer counts. |
+
+## Controls
+
+| Action | Keyboard | Mouse or touch |
+| --- | --- | --- |
+| Move | **← / →** or **A / D** | Point along the path or touch the destination. In the garden, click or tap either bank. |
+| Jump on the birthday and rain boards | **Space**, **↑** or **W** | Use **Skok**. On the birthday board you can also touch the piñata. |
+| Choose a box in the garden | **← / →**, then **Enter**, or **1 / 2** | Click or tap a box. |
+| Repeat a letter or a garden question | **R** | Tap Drzewiec’s face on the letters board or **Posłuchaj ponownie** in a garden question. |
+| Pause | **P** or **Esc** | Use the pause button. |
+
+The mixer has separate controls for music and for effects and voices.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `src/index.html`, `src/styles/`, `src/ui/` | Shared HTML, layouts, level picker, dialogs and controls |
+| `src/game/`, `src/levels/` | Round state, player movement, collisions, board definitions and special rules |
+| `src/render/`, `src/audio/` | Canvas drawing, procedural pixel sprites, character animation, music and narration |
+| `src/platform/`, `src/pwa/` | Media loader, fullscreen and landscape handling, manifest and service worker |
+| `assets/art/` | Backgrounds, board previews, character poses, collectibles, letter and number tiles, scenery and interface art |
+| `assets/audio/` | Music, effects and Polish speech grouped by activity |
+| `assets/fonts/`, `assets/icons/` | Polana Pixel display font and application icons |
+| `scripts/`, `tests/` | Build tools and distribution checks |
+| `third_party/` | Audio source material, its editing script, attributions and licences |
+
+## Technical notes
+
+- **Rendering.** Two Canvas 2D layers separate the scenery from the characters, falling objects and effects. The game sizes its pixel buffers for the display and draws sprites with image smoothing disabled. The menu and questions use ordinary HTML controls.
+- **Media.** `assets/catalog.json` maps runtime IDs to editable files. `src/render/pixel-art.js` defines the small fruits and interface symbols drawn in code. The audio mixer plays the bundled recordings and also synthesizes short effects with Web Audio.
+- **Packaging.** `src/bundle.json` defines the order of the JavaScript and CSS. Both targets use the same media cartridge. Standalone embeds it in HTML. The web build reads it as a separate, content-addressed file so the loader can report download progress. The service worker verifies the shell and media before caching them.
+- **Saved progress.** The level selection, completion marks, best scores and volume settings live in the browser’s local storage. Phones use a landscape playfield and can use the on-screen controls.
+- **Build checks.** Run `python3 -m unittest discover -s tests` to check both targets, compare their media and validate the offline cache hashes. Use `--out PATH` on the build command to choose another output directory.
+
+The credits identify the Polish voices and link to the original recordings, licences and optional audio-editing tools. [Audio credits and sources](CREDITS.md)
