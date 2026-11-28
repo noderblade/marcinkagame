@@ -23,8 +23,8 @@ function equation(pair) {
 }
 function labHint() {
   const state = run.digits;
-  if (state.first !== null) return `W koszyku jest ${state.first}. Złap drugą cyfrę!`;
-  if (state.last) return `Ostatnie działanie: ${equation(state.last)}`;
+  if (state.first !== null) return t("lab.firstHint", { digit: state.first });
+  if (state.last) return t("lab.lastHint", { sum: equation(state.last) });
   return chapters[run.level].hint;
 }
 function catchLabDigit(chip, rim) {
@@ -42,7 +42,7 @@ function catchLabDigit(chip, rim) {
     state.first = n;
     run.spawnIn = 0.12;
     Sound.sayNumber(n);
-    $("live").textContent = `Pierwsza cyfra: ${n}.`;
+    $("live").textContent = t("lab.first", { digit: n });
   } else {
     const pair = { a: state.first, b: n, total: state.first + n };
     state.last = pair;
@@ -55,7 +55,7 @@ function catchLabDigit(chip, rim) {
     state.resultStarted = false;
     speakLabAddition(state);
     if (run.caught >= run.goal) {
-      finishRound("Dziesięć działań!", "digit7");
+      finishRound(t("result.sums"), "digit7");
       state.showUntil = run.t + run.endIn;
     }
   }

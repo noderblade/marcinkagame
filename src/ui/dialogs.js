@@ -19,7 +19,7 @@ function dialog(title, icon, content, actions, closable, onClose) {
     const x = document.createElement("button");
     x.type = "button";
     x.className = "iconbutton";
-    x.setAttribute("aria-label", "Zamknij");
+    x.setAttribute("aria-label", t("button.close"));
     x.innerHTML = Art.markup("close");
     x.addEventListener("click", onClose);
     box.appendChild(x);
@@ -65,175 +65,187 @@ function openHelp(origin) {
     12: [
       [
         "waterCan",
-        "Nabierz wody",
-        "Kliknij lub dotknij jeziora po prawej albo dobiegnij do niego strzałką →. Z pełną konewką wróć do drzewka po lewej."
+        t("help.water.title"),
+        t("help.water.body")
       ],
       [
         "apple",
-        "Porównaj dwie skrzynki",
-        "Posłuchaj pytania. Kliknij lub dotknij skrzynki. Na klawiaturze wybierz ją strzałką ← lub → i naciśnij Enter. Klawisz R powtarza pytanie."
+        t("help.boxes.title"),
+        t("help.boxes.body")
       ],
       [
         "gardenSapling",
-        "Podlej drzewko 20 razy",
-        "Dobra odpowiedź podlewa korzenie. Po pomyłce woda wylewa się obok i trzeba wrócić nad jezioro. Po dwudziestym podlaniu Drzewiec się obudzi!"
+        t("help.grow.title"),
+        t("help.grow.body")
       ]
     ],
     3: [
       [
         "ice",
-        "Zbierz 14 lodowych jabłek",
-        "Każde daje 15 punktów. Po trzech trafieniach z rzędu koszyk na chwilę urośnie."
+        t("help.ice.title"),
+        t("help.ice.body")
       ],
       [
         "icicle",
-        "Omiń sopel",
-        "Sopel zamraża Marcinkę na 10 sekund. Jabłka dalej spadają, a każde zgubione zasmuca Drzewca."
+        t("help.icicle.title"),
+        t("help.icicle.body")
       ],
       [
         "bluecap",
-        "Rozwesel Drzewca",
-        "Niebieski grzybek daje 5 punktów i wprawia Drzewca w wesoły zawrót głowy."
+        t("help.blue.title"),
+        t("help.blue.body")
       ]
     ],
     4: [
       [
         "rocket",
-        "Rozświetl niebo",
-        "Złap razem 10 rakiet i bomb konfetti. Z każdego trafienia wystrzeli fajerwerk. Spójrz, dokąd patrzą oczy Drzewca!"
+        t("help.fireworks.title"),
+        t("help.fireworks.body")
       ],
       [
         "bomb",
-        "Pilnuj bomb",
-        "Gdy fioletowa bomba upadnie, wybuch konfetti odrzuci Marcinkę na skraj polany i przestraszy Drzewca."
+        t("help.bombs.title"),
+        t("help.bombs.body")
       ]
     ],
     5: [
-      ["gift", "Zbierz 10 upominków", "Łap paczki i pluszowe misie. Każdy miś daje aż 15 punktów."],
+      ["gift", t("help.presents.title"), t("help.presents.body")],
       [
         "pinata",
-        "Podskocz do piniaty",
-        "Stań pod kolorowym osiołkiem i naciśnij spację, ↑ lub przycisk Skok. Możesz też kliknąć albo dotknąć piniaty. Ze środka wysypią się cukierki."
+        t("help.pinata.title"),
+        t("help.pinata.body")
       ],
       [
         "candy",
-        "Ile słodyczy?",
-        "Złapany cukierek Marcinka zjada. Po czterech w ciągu 12 sekund Drzewcowi zrobi się niedobrze. Możesz pozwolić cukierkom spaść."
+        t("help.sweets.title"),
+        t("help.sweets.body")
       ]
     ],
     6: [
-      ["pumpkin", "Zbierz 12 dyń", "Szukaj pomarańczowych dyń między płomykami świec."],
+      ["pumpkin", t("help.pumpkins.title"), t("help.pumpkins.body")],
       [
         "spider",
-        "Przywitaj pająki",
-        "Złapany pająk daje 5 punktów. Gdy spadnie, pobiega po ziemi. Można przez niego przebiec."
+        t("help.spiders.title"),
+        t("help.spiders.body")
       ]
     ],
     7: [
-      ["bauble", "Zbierz 12 bombek i paczek", "Łap czerwone bombki i kolorowe prezenty z choinki."],
+      ["bauble", t("help.baubles.title"), t("help.baubles.body")],
       [
         "wishstar",
-        "Wypatruj złotej gwiazdki",
-        "Przylatuje z nieba. Gdy ją złapiesz, dostaniesz 25 punktów, a choince rozbłysną oczy. Za zgubioną gwiazdką choinka zapłacze."
+        t("help.star.title"),
+        t("help.star.body")
       ]
     ],
     8: [
       [
         "walnut",
-        "Zbierz 12 orzechów włoskich",
-        "Podczas ulewy orzechy spadają szybciej niż mokre liście."
+        t("help.walnuts.title"),
+        t("help.walnuts.body")
       ],
       [
         "leafAmber",
-        "Pilnuj trzech listków",
-        "Z jednym lub dwoma liśćmi nadal złapiesz orzech. Trzeci liść zatyka koszyk i kolejne orzechy się odbijają."
+        t("help.leaves.title"),
+        t("help.leaves.body")
       ],
       [
         "basket",
-        "Podskocz i wysyp liście",
-        "Naciśnij spację, ↑ lub przycisk Skok. Przy wybiciu wszystkie liście wylatują z koszyka. Zdobyte orzechy zostają."
+        t("help.jump.title"),
+        t("help.jump.body")
       ]
     ],
     11: [
       [
         "digit7",
-        "Łap po dwie cyfry",
-        "Do koszyka spadają cyfry od 0 do 9. Pierwsza czeka w koszyku, nawet jeśli kolejna spadnie na ziemię."
+        t("help.digits.title"),
+        t("help.digits.body")
       ],
       [
         "basket",
-        "Dodaj je z Marcinką",
-        "Złap 8, a usłyszysz „osiem”. Złap potem 5, a usłyszysz „plus pięć” i po chwili „równa się trzynaście”. W dymku zobaczysz 8 + 5 = 13. Ułóż 10 par."
+        t("help.math.title"),
+        t("help.math.body")
       ],
       [
         "sound",
-        "Głos lektorki",
-        'Liczby i „równa się” czyta Magdalena Rostkowska (GCompris). Słowo „plus” pochodzi z polskiego nagrania drugiej lektorki ze zbioru FLEURS. <a href="' +
-          assetURL("lab/source") +
-          '" download="Laboratorium_nagrania_i_licencje.zip">Pobierz nagrania i ich licencje</a>.'
+        t("help.narrator.title"),
+        t("help.labVoice") + ' <a href="' + assetURL("lab/source") +
+          '" download="Polish_number_recordings_and_licences.zip">' + t("help.polishSources") + '</a>.'
       ]
     ],
     10: [
       [
         "lit00",
-        "Zbierz cały alfabet",
-        "Z gałęzi spadają lukrowane literki. Złap wszystkie 32. Jeśli którąś przegapisz, spadnie ponownie."
+        t("help.alphabet.title"),
+        t("help.alphabet.body")
       ],
       [
         "sound",
-        "Posłuchaj Drzewca",
-        "Po każdym trafieniu Drzewiec czyta literkę i pokazuje jej dużą i małą postać. Ó brzmi tak samo jak U. Dotknij jego twarzy lub naciśnij R, aby posłuchać jeszcze raz."
+        t("help.listen.title"),
+        t("help.listen.body")
       ]
     ],
     9: [
       [
         "capViolet",
-        "Minuta do północy",
-        "Łap grzyby wszystkich sześciu kolorów. Każdy daje jeden do wyniku. Po 60 sekundach zobaczysz zbiory i swój rekord."
+        t("help.castle.title"),
+        t("help.castle.body")
       ],
       [
         "capAmber",
-        "Biegnij za falą",
-        "Kiedy piorun uderzy w ziemię lub zatrzęsie się polana, z kilku sąsiednich gałęzi posypią się grzyby. Przesuwaj koszyk razem z falą."
+        t("help.wave.title"),
+        t("help.wave.body")
       ],
       [
         "basket",
-        "Trzy razy z rzędu",
-        "Złap trzy grzyby pod rząd, a koszyk na chwilę urośnie. Nietoperze możesz swobodnie mijać."
+        t("help.streak.title"),
+        t("help.streak.body")
       ]
     ]
   };
   const regular = [
-    ["basket", "Podstaw koszyk", "Owoc kołysze się na gałęzi. Znak na ziemi pokazuje, gdzie spadnie."],
+    ["basket", t("help.basket.title"), t("help.basket.body")],
     [
       "heart",
-      "Patrz na Drzewca",
-      "Trafienie go cieszy. Gdy owoc upadnie, Drzewiec się smuci. Kolejny złapany owoc poprawi mu humor."
+      t("help.face.title"),
+      t("help.face.body")
     ],
     [
       "gold",
-      "Zaczaruj koszyk",
-      "Złap trzy owoce z rzędu, a koszyk na chwilę urośnie. Złote jabłko daje 25 punktów."
+      t("help.magic.title"),
+      t("help.magic.body")
     ]
   ];
   const rows =
     helpRow(
       "arrows",
-      "Poprowadź Marcinkę",
-      "Użyj strzałek ← → lub A i D. Możesz też przesuwać mysz albo dotknąć miejsca na ścieżce."
+      t("help.move.title"),
+      t("help.move.body")
     ) + (guides[level] || regular).map((row) => helpRow(...row)).join("");
   const letterCredits =
-    level === 10
+    level === 10 && language === "pl"
       ? '<details class="tunecredit"><summary>Nagrania samogłosek</summary><p>Polskie <a href="https://commons.wikimedia.org/wiki/File:Pl-o.ogg" target="_blank" rel="noopener">O</a> oraz <a href="https://commons.wikimedia.org/wiki/File:Pl-u.ogg" target="_blank" rel="noopener">U i Ó</a> czyta Equadus (2010). Skrócono ciszę, zwolniono tempo i wyrównano głośność. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p></details>'
-      : "";
+      : level === 10 ? '<p class="tunecredit">' + t("help.englishLetters") + "</p>" : "";
   dialog(
-    "Jak grać?",
+    t("button.help"),
     "book",
     rows + letterCredits,
-    [["Rozumiem", "primary", closeHelp]],
+    [[t("button.gotIt"), "primary", closeHelp]],
     true,
     closeHelp
   );
+}
+function setRoundLabels(index) {
+  $("goalLabel").textContent = chapters[index].label || t("hud.basket");
+  $("moodLabel").textContent = run.garden ? t("hud.can") : t("hud.mood");
+  canvas.setAttribute(
+    "aria-label",
+    run.garden
+      ? t("canvas.garden")
+      : t("canvas.orchard")
+  );
+  $("pointsLabel").textContent = chapters[index].duration ? t("hud.time") : t("hud.points");
+  $("levelname").textContent = t("hud.board", { number: index + 1, total: chapters.length });
+  $("seasonname").textContent = chapters[index].name;
 }
 async function startGame(index) {
   if (mode === "loading") return;
@@ -248,10 +260,10 @@ async function startGame(index) {
     mode = "menu";
     dialogName = "error";
     dialog(
-      "Brak ilustracji",
+      t("error.artTitle"),
       "acorn",
-      "<p>Otwórz pełny, pobrany plik HTML ponownie w przeglądarce.</p>",
-      [["Wróć", "primary", backHome]],
+      "<p>" + t("error.artBody") + "</p>",
+      [[t("button.back"), "primary", backHome]],
       false
     );
     return;
@@ -265,18 +277,9 @@ async function startGame(index) {
   $("home").hidden = true;
   $("game").hidden = false;
   document.body.classList.add("playing");
-  $("goalLabel").textContent = chapters[index].label || "Koszyk";
   $("jumptools").hidden = index !== 5 && index !== 8;
   $("game").classList.toggle("garden-stage", !!run.garden);
-  $("moodLabel").textContent = run.garden ? "Konewka" : "Nastrój Drzewca";
   Art.assign($("goalIcon"), run.garden ? "waterCan" : "basket");
-  canvas.setAttribute(
-    "aria-label",
-    run.garden
-      ? "Ogród Drzewca. Idź w prawo do jeziora i w lewo do drzewka. Użyj strzałek, myszy lub dotyku."
-      : "Polana. Poruszaj koszykiem Marcinki strzałkami, klawiszami A i D, myszą lub dotykiem."
-  );
-  $("pointsLabel").textContent = chapters[index].duration ? "Czas" : "Punkty";
   $("points").classList.remove("lastseconds");
   $("game").classList.toggle("jumpstage", index === 5 || index === 8);
   $("sweets").hidden = index !== 5;
@@ -284,8 +287,7 @@ async function startGame(index) {
   $("jumptools").classList.toggle("rain", index === 8);
   if (index !== 8) $("jumptools").classList.remove("clogged");
   fitWorld();
-  $("levelname").textContent = "Plansza " + (index + 1) + " / " + chapters.length;
-  $("seasonname").textContent = chapters[index].name;
+  setRoundLabels(index);
   Art.assign($("seasonicon"), chapters[index].icon);
   refreshHUD();
   mode = "playing";
@@ -318,10 +320,10 @@ function backHome() {
 function pauseDialog() {
   dialogName = "pause";
   const stats = run.transylvania
-    ? mushroomCount(run.caught) + " · Pozostało " + clockText(remainingSeconds())
-    : (chapters[run.level].label || "Koszyk") + " " + run.caught + " / " + run.goal;
+    ? mushroomCount(run.caught) + " · " + t("hud.leftTime", { time: clockText(remainingSeconds()) })
+    : (chapters[run.level].label || t("hud.basket")) + " " + run.caught + " / " + run.goal;
   dialog(
-    "Chwila przerwy",
+    t("pause.title"),
     "pause",
     "<p>" +
       chapters[run.level].name +
@@ -331,14 +333,17 @@ function pauseDialog() {
       Sound.title(run.level) +
       "</p>",
     [
-      ["Graj dalej", "primary", resume, "play"],
-      ["Głośność", "secondary", openVolume, "mixer"],
-      ["Jak grać?", "secondary", () => openHelp("pause"), "book"],
-      ["Wybór planszy", "quiet", backHome]
+      [t("button.resume"), "primary", resume, "play"],
+      [t("audio.volume"), "secondary", openVolume, "mixer"],
+      [t("button.help"), "secondary", () => openHelp("pause"), "book"],
+      [t("button.boards"), "quiet", backHome]
     ],
     true,
     resume
   );
+  const picker = document.querySelector(".topbar .language-picker").cloneNode(true);
+  $("dialog").querySelector(".dialogactions").appendChild(picker);
+  syncLanguagePickers();
 }
 function pauseGame() {
   if (
@@ -376,6 +381,7 @@ function resume() {
     if (mode === "celebrate") Sound.quiet();
     resumeLabSpeech();
   }
+  finishCompleteAlphabet();
   canvas.focus({ preventScroll: true });
   startFrames();
 }
@@ -387,73 +393,73 @@ function resultDialog() {
   const firstAll = all && !run.alreadyAll;
   if (run.garden) {
     Sound.gardenRest();
-    const completion = firstAll ? "<p>Marcinka i Drzewiec ukończyli wszystkie plansze!</p>" : "";
+    const completion = firstAll ? "<p>" + t("outro.allCheer") + "</p>" : "";
     const score = (label, count) =>
       "<div><span>" + label + "</span><strong>" + count + "</strong></div>";
     const counts =
       '<div class="summaryscore">' +
-      score("Poprawne odpowiedzi", run.caught) +
-      score("Błędne odpowiedzi", run.garden.mistakes) +
+      score(t("summary.correct"), run.caught) +
+      score(t("summary.wrong"), run.garden.mistakes) +
       "</div>";
     dialog(
-      "Drzewiec się obudził!",
+      t("garden.awake"),
       "wreath",
-      completion + counts + '<p class="garden-return">Chcesz wrócić do menu?</p>',
+      completion + counts + '<p class="garden-return">' + t("garden.return") + "</p>",
       [
-        ["Wróć do menu", "primary", backHome],
-        ["Zagraj ponownie", "secondary", () => startGame(run.level), "play"]
+        [t("button.menu"), "primary", backHome],
+        [t("button.replay"), "secondary", () => startGame(run.level), "play"]
       ],
       false
     );
     return;
   }
   const titles = [
-    "Pełny koszyk!",
-    "Pełny koszyk!",
-    "Pełny koszyk!",
-    "Pełny koszyk!",
-    "Ale pokaz!",
-    "Sto lat!",
-    "Dyniowy wieczór!",
-    "Wesołych Świąt!"
+    t("result.full"),
+    t("result.full"),
+    t("result.full"),
+    t("result.full"),
+    t("result.show"),
+    t("result.birthday"),
+    t("result.halloween"),
+    t("result.christmas")
   ];
   const endings = [
-    "Marcinka zebrała 8 owoców. Drzewiec budzi się do wiosny.",
-    "W koszyku jest już 10 letnich owoców.",
-    "Marcinka zebrała 12 owoców mimo jesiennego wiatru.",
-    "Marcinka zebrała 14 lodowych jabłek.",
-    "Marcinka rozświetliła polanę dziesięcioma fajerwerkami.",
-    "Marcinka zebrała 10 urodzinowych upominków.",
-    "W świetle świec Marcinka zebrała 12 dyń.",
-    "Pod choinkę trafiło 12 bombek i paczek."
+    t("outro.spring"),
+    t("outro.summer"),
+    t("outro.autumn"),
+    t("outro.winter"),
+    t("outro.newyear"),
+    t("outro.birthday"),
+    t("outro.halloween"),
+    t("outro.christmas")
   ];
   const title = firstAll
-    ? "Wszystkie plansze ukończone!"
+    ? t("result.all")
     : run.digits
-      ? "Dziesięć działań!"
+      ? t("result.sums")
       : run.letters
-        ? "Cały alfabet!"
+        ? t("result.alphabet")
         : run.transylvania
-          ? "Północ w zamku!"
+          ? t("result.midnight")
           : run.level === 8
-            ? "Po burzy!"
+            ? t("result.rain")
             : titles[run.level];
   let lead = firstAll
-    ? "Marcinka i Drzewiec ukończyli wszystkie plansze."
+    ? t("outro.all")
     : run.digits
-      ? "Marcinka złapała 20 cyfr i dodała wszystkie 10 par."
+      ? t("outro.sums")
       : run.letters
-        ? "W koszyku są wszystkie 32 litery polskiego alfabetu."
+        ? t("outro.alphabet")
         : run.level === 8
-          ? "Marcinka zebrała 12 orzechów włoskich w samym środku ulewy."
+          ? t("outro.rain")
           : endings[run.level];
   if (run.transylvania)
     lead =
       (firstAll ? lead + " " : "") +
-      "Minęło 60 sekund. " +
-      (run.caught > run.prevBest ? "Nowy rekord!" : "Zamkowy zegar wybił północ.");
-  const left = run.transylvania ? "Zebrane grzyby" : "Punkty",
-    right = run.transylvania ? "Twój rekord" : "Najlepsza seria";
+      t("outro.time") + " " +
+      (run.caught > run.prevBest ? t("result.record") : t("outro.midnight"));
+  const left = run.transylvania ? t("summary.mushrooms") : t("hud.points"),
+    right = run.transylvania ? t("summary.best") : t("summary.streak");
   const best = run.transylvania ? progress.best[run.level] : run.longest;
   const content =
     "<p>" +
@@ -471,13 +477,13 @@ function resultDialog() {
   const actions =
     next < chapters.length
       ? [
-          ["Dalej · " + chapters[next].name, "primary", () => startGame(next), "play"],
-          ["Zagraj ponownie", "secondary", () => startGame(run.level)],
-          ["Wybór planszy", "quiet", backHome]
+          [t("button.next", { name: chapters[next].name }), "primary", () => startGame(next), "play"],
+          [t("button.replay"), "secondary", () => startGame(run.level)],
+          [t("button.boards"), "quiet", backHome]
         ]
       : [
-          ["Wróć na polanę", "primary", backHome],
-          ["Zagraj ponownie", "secondary", () => startGame(run.level)]
+          [t("button.orchard"), "primary", backHome],
+          [t("button.replay"), "secondary", () => startGame(run.level)]
         ];
   dialog(title, firstAll ? "wreath" : c.icon, content, actions, false);
 }

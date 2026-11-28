@@ -1,13 +1,13 @@
 function renderMenu() {
   $("collection").textContent =
-    "Ukończone " + progress.done.filter(Boolean).length + " / " + chapters.length;
+    t("menu.completed", { count: progress.done.filter(Boolean).length, total: chapters.length });
   const cards = chapters.map((s, i) => {
     const picked = chosen === i;
-    let detail = s.goalText || s.goal + " owoców";
+    let detail = s.goalText || t("menu.fruitGoal", { count: s.goal });
     if (progress.done[i])
       detail = s.duration
-        ? "60 s · Rekord " + mushroomCount(progress.best[i])
-        : "Rekord " + progress.best[i] + " pkt";
+        ? t("menu.timedRecord", { count: mushroomCount(progress.best[i]) })
+        : t("menu.record", { count: progress.best[i] });
     const label =
       '<span class="seasonicon">' +
       Art.markup(s.icon) +
@@ -33,8 +33,8 @@ function renderMenu() {
     );
   });
   $("boardgrid").innerHTML = cards.join("");
-  $("start").setAttribute("aria-label", "Zagraj — " + chapters[chosen].name);
-  $("playChoice").textContent = "Zagraj · " + chapters[chosen].name;
+  $("start").setAttribute("aria-label", t("menu.playBoard", { name: chapters[chosen].name }));
+  $("playChoice").textContent = t("menu.playBoard", { name: chapters[chosen].name });
 }
 function soundLabel() {
   const effect = !progress.muted && progress.effectsOn;
@@ -49,16 +49,16 @@ function soundLabel() {
   label(
     "sound",
     effect,
-    effect ? "Wyłącz efekty dźwiękowe" : "Włącz efekty dźwiękowe",
+    effect ? t("audio.effectsOff") : t("audio.effectsOn"),
     effect ? "sound" : "mute"
   );
   label(
     "music",
     melody,
-    melody ? "Wyłącz muzykę (N)" : "Włącz muzykę (N)",
+    melody ? t("audio.musicOff") : t("audio.musicOn"),
     melody || (!Sound.hasStarted() && progress.musicOn && !progress.muted) ? "music" : "musicOff"
   );
-  $("musicword").textContent = melody ? "Muzyka" : "Włącz muzykę";
+  $("musicword").textContent = melody ? t("audio.music") : t("audio.enableMusic");
 }
 function primeAudio() {
   const first = !Sound.hasStarted();
@@ -117,8 +117,8 @@ function openVolume() {
   dialogName = "volume";
   if (mode === "paused") Sound.play(run.level);
   const rows = [
-    ["music", "Muzyka"],
-    ["effects", "Efekty i głosy"]
+    ["music", t("audio.music")],
+    ["effects", t("audio.effectsVoices")]
   ]
     .map(
       ([channel, label]) =>
@@ -139,10 +139,10 @@ function openVolume() {
     )
     .join("");
   dialog(
-    "Głośność",
+    t("audio.volume"),
     "mixer",
     '<div class="volume-rows">' + rows + "</div>",
-    [[mode === "paused" ? "Wróć do pauzy" : "Gotowe", "primary", closeVolume]],
+    [[mode === "paused" ? t("button.backPause") : t("button.done"), "primary", closeVolume]],
     true,
     closeVolume
   );
@@ -191,13 +191,13 @@ function refreshHUD() {
     if (run.garden) {
       const level = gardenWaterLabel();
       $("hearts").textContent = level;
-      $("hearts").setAttribute("aria-label", "Konewka — " + level);
+      $("hearts").setAttribute("aria-label", t("hud.canState", { state: level }));
     } else {
       const count = Math.round(run.mood * 10);
       $("hearts").innerHTML = Array.from({ length: 5 }, (_, i) =>
         Art.markup(count >= i * 2 + 2 ? "heart" : count === i * 2 + 1 ? "halfheart" : "emptyheart")
       ).join("");
-      $("hearts").setAttribute("aria-label", "Nastrój Drzewca " + count + " na 10");
+      $("hearts").setAttribute("aria-label", t("hud.moodScore", { count }));
     }
     uiStamp = key;
   }
@@ -206,14 +206,14 @@ function refreshHUD() {
   if (run.level === 5) {
     const candyText =
       run.sick > run.t
-        ? "Przerwa od słodyczy"
-        : "Cukierki " + run.candyTimes.length + " / " + candyLimit;
+        ? t("hud.noSweets")
+        : t("hud.sweets", { count: run.candyTimes.length, max: candyLimit });
     if ($("sweets").textContent !== candyText) $("sweets").textContent = candyText;
   }
   if (run.storm) {
     const count = run.storm.leaves.length,
       clogged = count === leafCapacity;
-    const status = (clogged ? "Koszyk pełny" : "Liście") + " " + count + "/" + leafCapacity;
+    const status = (clogged ? t("hud.full") : t("object.leaves")) + " " + count + "/" + leafCapacity;
     if ($("leafstatus").textContent !== status) {
       $("leafstatus").textContent = status;
       Array.from($("leafmeter").children).forEach((leaf, i) =>
@@ -223,9 +223,9 @@ function refreshHUD() {
     }
   }
   const hint = ice
-    ? "Marcinka rozmarznie za " + ice + " s. Jabłka nadal spadają!"
+    ? t("hud.thaw", { seconds: ice })
     : seconds
-      ? "Magiczny koszyk jest szerszy jeszcze przez " + seconds + " s."
+      ? t("hud.magic", { seconds })
       : run.garden
         ? gardenHint()
         : run.digits

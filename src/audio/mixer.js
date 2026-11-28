@@ -17,19 +17,19 @@ const Sound = (() => {
     ],
     keys = [67, 65, 60, 69, 62, 67, 58, 65, 62, 62, 70, 62, 67];
   const titles = [
-    "Pobudka na gałęzi",
-    "Czereśniowa bossa",
-    "Walc rudych liści",
-    "Ślady na śniegu",
-    "Fanfara o północy",
-    "Polka z piniatą",
-    "Pięć kroków pająka",
-    "Kolęda spod choinki",
-    "Rytm na mokrej korze",
-    "Walc w zamkowej wieży",
-    "Pozytywka z lukru",
-    "Obwód w rytmie liczb",
-    "Walc nad jeziorem"
+    "music.spring",
+    "music.summer",
+    "music.autumn",
+    "music.winter",
+    "music.newyear",
+    "music.birthday",
+    "music.halloween",
+    "music.christmas",
+    "music.rain",
+    "music.castle",
+    "music.letters",
+    "music.lab",
+    "music.garden"
   ];
   let ac, master, music, effects, strings, bell, noise, thunderBuffer;
   const clips = new Map(),
@@ -334,20 +334,24 @@ const Sound = (() => {
     } else if (!ac) effectElement(clip);
     return clip;
   }
-  const voiceKey = (i) => "voice/" + String(i).padStart(2, "0");
+  const speechKey = (key) => language === "en" ? "en/" + key : key;
+  function voiceKey(letter) {
+    return language === "en" ? "voice/" + letter.toLowerCase() :
+      "voice/" + String(alphabets.pl.indexOf(letter)).padStart(2, "0");
+  }
   function warmSceneAudio() {
     if (!primed || !effectsLevel || hidden) return;
     if (selected === "transylvania") {
       warmClip("effects/castleQuake");
       warmClip("effects/castleThunder");
     } else if (selected === "letters") {
-      for (let i = 0; i < polishLetters.length; i++) warmClip(voiceKey(i));
+      for (const letter of alphabets[language]) warmClip(speechKey(voiceKey(letter)));
     } else if (selected === "digits") {
-      for (let n = 0; n <= 9; n++) warmClip("lab/number/" + n);
+      for (let n = 0; n <= 9; n++) warmClip(speechKey("lab/number/" + n));
     } else if (selected === "garden") {
       for (const name of [
-        "garden/more",
-        "garden/less",
+        speechKey("garden/more"),
+        speechKey("garden/less"),
         "effects/gardenFill",
         "effects/gardenPour",
         "effects/gardenSpill"
@@ -357,8 +361,8 @@ const Sound = (() => {
   }
   function prepareAddition(second, total) {
     if (!primed || hidden || !effectsLevel || selected !== "digits") return;
-    warmClip("lab/addend/" + second);
-    warmClip("lab/result/" + total);
+    warmClip(speechKey("lab/addend/" + second));
+    warmClip(speechKey("lab/result/" + total));
   }
   function playSample(name, pan, onEnd, offset = 0) {
     const clip = warmClip(name);
@@ -453,7 +457,7 @@ const Sound = (() => {
   function sayClip(stage, name, replay, onStart) {
     if (!primed || hidden || !effectsLevel || selected !== stage) return false;
     if (replay && speaking) return true;
-    voiceQueue.push({ name, onStart });
+    voiceQueue.push({ name: speechKey(name), onStart });
     if (!speaking) nextSpeech();
     return true;
   }
@@ -592,11 +596,12 @@ const Sound = (() => {
     sayAddend,
     sayResult,
     prepareAddition,
+    warmSceneAudio,
     gardenQuestion,
     isSpeaking: () => speaking,
     interrupt,
     title(i) {
-      return titles[i];
+      return t(titles[i]);
     },
     play(i) {
       season = i;

@@ -40,7 +40,7 @@ function transylvanianNight() {
 }
 function mushroomCount(n) {
   const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
-  return n + (n === 1 ? " grzyb" : few ? " grzyby" : " grzybów");
+  return t(n === 1 ? "castle.one" : few ? "castle.few" : "castle.many", { count: n });
 }
 function remainingSeconds() {
   return Math.max(0, Math.ceil(chapters[run.level].duration - run.clock - 1e-8));
@@ -51,7 +51,7 @@ function clockText(seconds) {
 function endMidnight() {
   run.clock = chapters[run.level].duration;
   fruits.length = 0;
-  finishRound("Północ! Koniec zbiorów", "capViolet");
+  finishRound(t("event.midnight"), "capViolet");
   refreshHUD();
 }
 function visibleBoughs() {
@@ -141,7 +141,7 @@ function mushroomWave(kind) {
     Sound.fx("quake", 0, night.quakePan);
   }
   run.spawnIn = between(1.5, 2);
-  const cue = kind === "quake" ? "Ziemia drży!" : "Piorun uderza w ziemię!";
+  const cue = kind === "quake" ? t("event.quake") : t("event.lightning");
   showToast(cue, "capAmber", 1.05);
 }
 function updateTransylvania() {

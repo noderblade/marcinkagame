@@ -12,6 +12,8 @@
     <title>Marcinka i Drzewiec — Owocowa Polana</title>
     @@HEAD@@
     <script>
+      const localeMessages = @@LOCALES@@;
+      @@LANGUAGE@@
       @@DISPLAY@@
     </script>
     <style>
@@ -24,15 +26,15 @@
         <main class="boot" id="boot" aria-labelledby="boottitle">
           <section class="bootcard" aria-busy="true" id="bootcard">
             <div class="bootbody">
-              <h1 id="boottitle">Marcinka i Drzewiec</h1>
+              <h1 id="boottitle" data-i18n="app.name">Marcinka i Drzewiec</h1>
               <div class="bootline">
-                <strong id="bootphase" aria-live="polite">Ładowanie gry…</strong>
+                <strong id="bootphase" aria-live="polite" data-i18n="boot.initial">Ładowanie gry…</strong>
                 <span id="bootpercent">0%</span>
               </div>
-              <progress id="bootbar" value="0" max="100" aria-label="Postęp ładowania gry"></progress>
+              <progress id="bootbar" value="0" max="100" aria-label="Postęp ładowania gry" data-i18n-aria="boot.progress"></progress>
               <div class="bootbottom">
-                <span id="bootdetail">Chwileczkę…</span>
-                <button id="tryagain" class="tool" type="button" hidden>Spróbuj ponownie</button>
+                <span id="bootdetail" data-i18n="boot.wait">Chwileczkę…</span>
+                <button id="tryagain" class="tool" type="button" hidden data-i18n="boot.retry">Spróbuj ponownie</button>
               </div>
             </div>
             <img
@@ -48,46 +50,55 @@
           <header class="topbar">
             <div class="brand">
               <span class="mark"><img class="pix" data-art="acorn" alt="" /></span>
-              Owocowa Polana
+              <span data-i18n="app.brand">Owocowa Polana</span>
             </div>
             <div class="toolset">
-              <button class="tool" id="installapp" type="button" hidden>Zainstaluj grę</button>
+              <label class="tool language-picker" data-i18n-title="locale.title">
+                <span class="language-flag" aria-hidden="true"></span>
+                <span class="language-code" aria-hidden="true"></span>
+                <select class="language-select" aria-label="Język gry" data-i18n-aria="locale.title">
+                  <option value="auto" data-i18n="locale.auto">Automatycznie (przeglądarka)</option>
+                  <option value="pl" lang="pl">Polski</option>
+                  <option value="en" lang="en">English</option>
+                </select>
+              </label>
+              <button class="tool" id="installapp" type="button" hidden data-i18n="pwa.install">Zainstaluj grę</button>
               <button
                 class="tool"
                 id="music"
                 type="button"
                 aria-pressed="false"
-                title="Włącz muzykę (N)"
+                title="Włącz muzykę (N)" data-i18n-title="audio.musicOn"
               >
                 <img class="pix" id="musicicon" data-art="music" alt="" />
-                <span class="toolLabel" id="musicword">Włącz muzykę</span>
+                <span class="toolLabel" id="musicword" data-i18n="audio.enableMusic">Włącz muzykę</span>
               </button>
               <button
                 class="tool"
                 id="sound"
                 type="button"
                 aria-pressed="true"
-                title="Wyłącz efekty dźwiękowe"
+                title="Wyłącz efekty dźwiękowe" data-i18n-title="audio.effectsOff"
               >
                 <img class="pix" id="soundicon" data-art="sound" alt="" />
-                <span class="toolLabel">Efekty</span>
+                <span class="toolLabel" data-i18n="audio.effects">Efekty</span>
               </button>
               <button
                 class="tool"
                 id="mixer"
                 type="button"
-                title="Głośność muzyki i efektów"
-                aria-label="Głośność muzyki i efektów"
+                title="Głośność muzyki i efektów" data-i18n-title="audio.mixer"
+                aria-label="Głośność muzyki i efektów" data-i18n-aria="audio.mixer"
               >
                 <img class="pix" data-art="mixer" alt="" />
-                <span class="toolLabel">Głośność</span>
+                <span class="toolLabel" data-i18n="audio.volume">Głośność</span>
               </button>
               <button
                 class="tool"
                 id="full"
                 type="button"
-                title="Pełny ekran (F)"
-                aria-label="Pełny ekran"
+                title="Pełny ekran (F)" data-i18n-title="screen.fullKey"
+                aria-label="Pełny ekran" data-i18n-aria="screen.full"
               >
                 <img class="pix" data-art="full" alt="" />
               </button>
@@ -105,34 +116,34 @@
                 <i class="corner br"></i>
                 <div class="herocopy">
                   <h1 id="title">
-                    Marcinka i
-                    <span>Drzewiec</span>
+                    <span data-i18n="hero.first">Marcinka i</span>
+                    <span data-i18n="hero.tree">Drzewiec</span>
                   </h1>
-                  <p>
+                  <p data-i18n="hero.intro">
                     Pomóż Marcince napełnić koszyk. Drzewiec wypatruje jej spomiędzy gałęzi i uśmiecha
                     się za każdym razem, gdy coś złapie.
                   </p>
                   <div class="heroactions">
                     <button class="btn primary" id="start" type="button">
                       <img class="pix" data-art="play" alt="" />
-                      Zagraj
+                      <span data-i18n="button.play">Zagraj</span>
                     </button>
                     <button class="btn secondary" id="help" type="button">
                       <img class="pix" data-art="book" alt="" />
-                      Jak grać?
+                      <span data-i18n="button.help">Jak grać?</span>
                     </button>
                   </div>
                 </div>
               </section>
               <section class="seasons" id="boards" aria-labelledby="seasonheading">
                 <div class="seasonhead">
-                  <h2 id="seasonheading">Wybierz planszę</h2>
+                  <h2 id="seasonheading" data-i18n="menu.choose">Wybierz planszę</h2>
                   <span class="collection">
                     <img class="pix" data-art="wreath" alt="" />
                     <span id="collection"></span>
                   </span>
                 </div>
-                <div id="boardgrid" role="group" aria-label="Wszystkie plansze"></div>
+                <div id="boardgrid" role="group" aria-label="Wszystkie plansze" data-i18n-aria="menu.allBoards"></div>
               </section>
               <div class="menufoot">
                 <div class="legend">
@@ -141,34 +152,34 @@
                       <kbd>←</kbd>
                       <kbd>→</kbd>
                     </span>
-                    lub
+                    <span data-i18n="control.or">lub</span>
                     <span class="keygroup">
                       <kbd>A</kbd>
                       <kbd>D</kbd>
                     </span>
-                    ruch
+                    <span data-i18n="control.move">ruch</span>
                   </span>
                   <i class="sep"></i>
                   <span class="footgroup">
                     <img class="pix" data-art="mouse" alt="" />
-                    Mysz lub dotyk
+                    <span data-i18n="control.mouse">Mysz lub dotyk</span>
                   </span>
                   <i class="sep keysExtra"></i>
                   <span class="footgroup keysExtra">
                     <kbd>P</kbd>
-                    Pauza
+                    <span data-i18n="control.pause">Pauza</span>
                   </span>
                 </div>
                 <div class="appactions">
                   <span class="pwaneed" id="offlineStatus" role="status" hidden></span>
                   <button class="btn primary" id="startChoice" type="button">
                     <img class="pix" data-art="play" alt="" />
-                    <span id="playChoice">Zagraj</span>
+                    <span id="playChoice" data-i18n="button.play">Zagraj</span>
                   </button>
                 </div>
               </div>
             </div>
-            <section class="gamewrap" id="game" aria-label="Gra na polanie" hidden>
+            <section class="gamewrap" id="game" aria-label="Gra na polanie" data-i18n-aria="control.game" hidden>
               <div class="gameframe">
                 <div class="hud">
                   <div class="seasontitle">
@@ -181,25 +192,25 @@
                   <div class="stat">
                     <img class="pix" id="goalIcon" data-art="basket" alt="" />
                     <div>
-                      <span class="micro" id="goalLabel">Koszyk</span>
+                      <span class="micro" id="goalLabel" data-i18n="hud.basket">Koszyk</span>
                       <strong id="collected">0 / 8</strong>
                     </div>
                   </div>
                   <div class="stat">
                     <div>
-                      <span class="micro" id="moodLabel">Nastrój Drzewca</span>
+                      <span class="micro" id="moodLabel" data-i18n="hud.mood">Nastrój Drzewca</span>
                       <div class="hearts" id="hearts" role="img"></div>
                     </div>
                   </div>
                   <div class="stat">
                     <div>
-                      <span class="micro" id="pointsLabel">Punkty</span>
+                      <span class="micro" id="pointsLabel" data-i18n="hud.points">Punkty</span>
                       <strong id="points">0</strong>
                     </div>
                   </div>
-                  <button class="tool" type="button" id="pause" title="Pauza (P)" aria-label="Pauza">
+                  <button class="tool" type="button" id="pause" title="Pauza (P)" data-i18n-title="control.pauseKey" aria-label="Pauza" data-i18n-aria="control.pause">
                     <img class="pix" data-art="pause" alt="" />
-                    <span class="toolLabel">Pauza</span>
+                    <span class="toolLabel" data-i18n="control.pause">Pauza</span>
                   </button>
                 </div>
                 <div class="world" id="world">
@@ -210,8 +221,8 @@
                       width="1000"
                       height="500"
                       tabindex="0"
-                      aria-label="Polana. Poruszaj koszykiem Marcinki strzałkami, klawiszami A i D, myszą lub dotykiem."
-                    >
+                      aria-label="Polana. Poruszaj koszykiem Marcinki strzałkami, klawiszami A i D, myszą lub dotykiem." data-i18n-aria="canvas.orchard"
+                     data-i18n="canvas.unsupported">
                       Twoja przeglądarka musi obsługiwać Canvas.
                     </canvas>
                   </div>
@@ -222,18 +233,18 @@
                     <img class="pix" id="seasonhinticon" alt="" />
                     <span id="seasonhint"></span>
                   </div>
-                  <div class="winterkey" id="winterkey" aria-label="Zimowe znaleziska" hidden>
+                  <div class="winterkey" id="winterkey" aria-label="Zimowe znaleziska" data-i18n-aria="winter.legend" hidden>
                     <span>
                       <img class="pix" data-art="ice" alt="" />
-                      Lodowe jabłko +15
+                      <span data-i18n="winter.apple">Lodowe jabłko +15</span>
                     </span>
                     <span>
                       <img class="pix" data-art="icicle" alt="" />
-                      Sopel · mróz na 10 s
+                      <span data-i18n="winter.icicle">Sopel · mróz na 10 s</span>
                     </span>
                     <span>
                       <img class="pix" data-art="bluecap" alt="" />
-                      Grzybek · wesoły zawrót głowy
+                      <span data-i18n="winter.mushroom">Grzybek · wesoły zawrót głowy</span>
                     </span>
                   </div>
                   <div class="jumptools" id="jumptools" hidden>
@@ -250,16 +261,16 @@
                       type="button"
                       class="tool"
                       id="jump"
-                      aria-label="Skok Marcinki"
-                      title="Skok (spacja lub ↑)"
-                    >
+                      aria-label="Skok Marcinki" data-i18n-aria="control.jumpLabel"
+                      title="Skok (spacja lub ↑)" data-i18n-title="control.jumpKey"
+                     data-i18n="control.jump">
                       ↑ Skok
                     </button>
                   </div>
                   <span class="footgroup desktopHelp">
                     <kbd>←</kbd>
                     <kbd>→</kbd>
-                    lub mysz
+                    <span data-i18n="control.orMouse">lub mysz</span>
                   </span>
                 </div>
               </div>
@@ -277,8 +288,9 @@
         ></section>
       </div>
       <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
-      <noscript>Włącz JavaScript w przeglądarce, aby zagrać.</noscript>
+      <noscript><span lang="pl">Włącz JavaScript w przeglądarce, aby zagrać.</span> <span lang="en">Turn on JavaScript to play.</span></noscript>
     </div>
+    <script>translateMarkup();</script>
     @@CARTRIDGE@@
     <script>
       "use strict";

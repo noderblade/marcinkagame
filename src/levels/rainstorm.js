@@ -7,7 +7,7 @@ function stormCatch(f, rim) {
   if (isRainLeaf(f.type)) {
     if (s.leaves.length < leafCapacity) {
       s.leaves.push(f.type);
-      if (s.leaves.length === leafCapacity) showToast("Koszyk pełny! Podskocz!", "leafAmber", 1.6);
+      if (s.leaves.length === leafCapacity) showToast(t("event.leavesFull"), "leafAmber", 1.6);
       else floatWord(f.x, rim - 17, s.leaves.length + " / " + leafCapacity, "#ffe8a2");
     }
     player.lift = 0.19;
@@ -30,7 +30,7 @@ function stormCatch(f, rim) {
     size: 33
   });
   missFruit(f, rim);
-  floatWord(f.x, rim - 19, "Zatkany!", "#ffe0a4");
+  floatWord(f.x, rim - 19, t("event.clogged"), "#ffe0a4");
   return true;
 }
 function shakeOutLeaves() {
@@ -54,7 +54,7 @@ function shakeOutLeaves() {
   );
   s.leaves.length = 0;
   Sound.fx("empty");
-  showToast("Koszyk gotowy!", "basket", 0.9);
+  showToast(t("event.basketReady"), "basket", 0.9);
   refreshHUD();
 }
 function updateStorm(dt) {

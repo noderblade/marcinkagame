@@ -161,7 +161,7 @@ function catchFruit(f, rim) {
     held.clear();
     burst(player.x, rim, "frost");
     Sound.fx("freeze");
-    showToast("Brr! Marcinka zamarzła!", "icicle", 2.1);
+    showToast(t("event.frozen"), "icicle", 2.1);
     refreshHUD();
     return;
   }
@@ -175,7 +175,7 @@ function catchFruit(f, rim) {
     burst(f.x, rim, "bluecap");
     floatWord(f.x, rim - 15, "+5", "#c5e8ff");
     Sound.fx("mushroom", 0, (f.x / W - 0.5) * 1.25);
-    showToast("Ale mi się kręci!", "bluecap", 2.2);
+    showToast(t("event.dizzy"), "bluecap", 2.2);
     refreshHUD();
     return;
   }
@@ -197,13 +197,13 @@ function catchFruit(f, rim) {
   else if (f.type !== "rocket" && f.type !== "bomb")
     Sound.fx(f.type === "gold" ? "gold" : "catch", run.streak, (f.x / W - 0.5) * 1.25);
   if (run.caught >= run.goal) {
-    finishRound(run.letters ? "Cały alfabet!" : "Pełny koszyk!", run.letters ? "lit00" : "basket");
+    finishRound(run.letters ? t("result.alphabet") : t("result.full"), run.letters ? "lit00" : "basket");
     for (let i = 0; i < 5; i++) burst(player.x + between(-60, 60), rim - between(5, 68), "magic");
   } else if (run.streak % 3 === 0) {
     run.magic = 5.8;
     burst(player.x, rim, "magic");
     if (!run.letters) Sound.fx("magic");
-    showToast("Magiczny koszyk!", "spark", 2.0);
+    showToast(t("event.magic"), "spark", 2.0);
   }
   refreshHUD();
 }

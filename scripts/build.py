@@ -51,10 +51,23 @@ def bundle(names: list[str]) -> str:
     return "\n".join(read(source_file(SRC, name)) for name in names)
 
 
-def common_fields(media: Cartridge) -> dict:
+def read_locales() -> dict:
+    locales = {code: json.loads(read(SRC / "locales" / f"{code}.json")) for code in ("pl", "en")}
+    if locales["pl"].keys() != locales["en"].keys():
+        raise ValueError("Locale message keys differ")
+    for key, polish in locales["pl"].items():
+        fields = lambda message: sorted(re.findall(r"\{(\w+)\}", message))
+        if fields(polish) != fields(locales["en"][key]):
+            raise ValueError(f"Locale placeholders differ for {key}")
+    return locales
+
+
+def common_fields(media: Cartridge, locales: dict) -> dict:
     order = json.loads(read(SRC / "bundle.json"))
     return {
         "GAME": bundle(order["scripts"]),
+        "LOCALES": compact(locales),
+        "LANGUAGE": read(SRC / "platform" / "locale.js"),
         "STYLES": bundle(order["styles"]),
         "DISPLAY": read(SRC / "platform" / "display.js"),
         "BOOT_ART": b64((ROOT / "assets" / "art" / "interface" / "loading.webp").read_bytes()),
@@ -77,7 +90,13 @@ def write_standalone(stage: Path, media: Cartridge, template: str, common: dict)
 def write_web(stage: Path, media: Cartridge, template: str, common: dict):
     worker = read(SRC / "pwa" / "service-worker.js")
     head = read(SRC / "pwa" / "head.html")
-    files = {"manifest.json": read(SRC / "pwa" / "manifest.json").encode("utf-8")}
+    settings = json.loads(read(SRC / "pwa" / "manifest.json"))
+    files = {}
+    for code, messages in json.loads(common["LOCALES"]).items():
+        manifest = {**settings, "lang": code, "name": messages["app.name"],
+                    "description": messages["app.description"]}
+        name = "manifest.json" if code == "pl" else "manifest.en.json"
+        files[name] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     for name in ICONS:
         files[name] = (ROOT / "assets" / "icons" / name).read_bytes()
 
@@ -119,7 +138,7 @@ def main():
     args = parser.parse_args()
     output = args.out.resolve()
     media = build_cartridge(ROOT)
-    common = common_fields(media)
+    common = common_fields(media, read_locales())
     template = read(SRC / "index.html")
     output.mkdir(parents=True, exist_ok=True)
     targets = ("standalone", "web") if args.target == "all" else (args.target,)

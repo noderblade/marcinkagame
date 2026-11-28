@@ -88,7 +88,7 @@ function shakePinata() {
   }
   burst(p.x, p.y, "magic");
   Sound.fx("pinata", 0, p.x / W - 0.5);
-  showToast("Deszcz cukierków!", "candy", 1.15);
+  showToast(t("event.sweets"), "candy", 1.15);
 }
 function updateJump(dt) {
   if (run.pinataJump && Math.abs(player.x - pinataSpot().anchor) < 30) startJump();
@@ -175,7 +175,7 @@ function festivalCatch(f, rim) {
           run.react = 1;
           run.emotion = -1;
           Sound.fx("queasy", 0, pan);
-          showToast("Ojej, za dużo słodyczy!", "candy", 2.15);
+          showToast(t("event.sick"), "candy", 2.15);
         }
       }
       refreshHUD();
@@ -192,7 +192,7 @@ function festivalCatch(f, rim) {
       run.react = 1;
       bonus(f, rim, 25, "#ffe975", "gold");
       Sound.fx("star", 0, pan);
-      showToast("Gwiazdki w oczach!", "wishstar", 1.8);
+      showToast(t("event.stars"), "wishstar", 1.8);
       return true;
   }
   return false;
@@ -231,7 +231,7 @@ function festivalMiss(f) {
       run.emotion = -1;
       fireworkBurst(f.x, FLOOR - 4, ["#fff1a1", "#ffa36c", "#ff7caa", "#a4d5f7"], true);
       Sound.fx("pop", 0, (f.x / W - 0.5) * 1.4);
-      showToast("Bum! Bomba konfetti!", "bomb", 1.6);
+      showToast(t("event.boom"), "bomb", 1.6);
       refreshHUD();
       return true;
     }
@@ -244,7 +244,7 @@ function festivalMiss(f) {
       run.streak = 0;
       burst(f.x, FLOOR - 2, "gold");
       Sound.fx("tear", 0, f.x / W - 0.5);
-      showToast("Gwiazdka zgasła…", "wishstar", 1.6);
+      showToast(t("event.starMiss"), "wishstar", 1.6);
       refreshHUD();
       return true;
   }

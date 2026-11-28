@@ -1,18 +1,18 @@
 // A trip has one canful and one answer. Water is consumed on either answer.
 const gardenObjects = [
-  ["apple", "Jabłka"],
-  ["pear", "Gruszki"],
-  ["plum", "Śliwki"],
-  ["apricot", "Morele"],
-  ["capRuby", "Czerwone grzyby"],
-  ["capTeal", "Turkusowe grzyby"],
-  ["walnut", "Orzechy"],
-  ["pumpkin", "Dynie"],
-  ["teddy", "Misie"],
-  ["gift", "Prezenty"],
-  ["leafAmber", "Liście"]
+  ["apple", "object.apples"],
+  ["pear", "object.pears"],
+  ["plum", "object.plums"],
+  ["apricot", "object.apricots"],
+  ["capRuby", "object.redCaps"],
+  ["capTeal", "object.tealCaps"],
+  ["walnut", "rain.label"],
+  ["pumpkin", "halloween.label"],
+  ["teddy", "object.bears"],
+  ["gift", "object.gifts"],
+  ["leafAmber", "object.leaves"]
 ];
-const gardenQuestions = { more: "Gdzie jest więcej?", less: "Gdzie jest mniej?" };
+const gardenQuestions = { more: "garden.more", less: "garden.less" };
 const gardenTreeX = () => W * 0.21;
 const gardenTreeStand = () => gardenTreeX() + 64;
 const gardenLakeStand = () => W * 0.825;
@@ -34,32 +34,32 @@ function makeGarden() {
 function gardenWaterLabel() {
   const phase = run.garden.phase;
   return phase === "full" || phase === "question"
-    ? "Pełna"
+    ? t("can.full")
     : phase === "filling"
-      ? "Napełnianie"
+      ? t("can.filling")
       : phase === "watering"
-        ? "Podlewanie"
+        ? t("can.watering")
         : phase === "spill"
-          ? "Wylana"
-          : "Pusta";
+          ? t("can.spilt")
+          : t("can.empty");
 }
 function gardenHint() {
   const g = run.garden;
   switch (g.phase) {
     case "filling":
-      return "Marcinka nabiera wody z jeziora.";
+      return t("garden.filling");
     case "full":
-      return "← Zanieś pełną konewkę do drzewka.";
+      return t("garden.carry");
     case "question":
-      return "Wybierz jedną z dwóch skrzynek.";
+      return t("garden.choose");
     case "watering":
-      return "Woda trafia prosto do korzeni!";
+      return t("garden.watering");
     case "spill":
-      return "Woda wylała się obok. Wróć do jeziora po wodę.";
+      return t("garden.spillHint");
     case "awake":
-      return "Drzewiec się obudził!";
+      return t("garden.awake");
     default:
-      return "Idź w prawo nad jezioro po wodę →";
+      return t("garden.hint");
   }
 }
 function makeGardenQuestion() {
@@ -109,7 +109,7 @@ function updateGarden(dt) {
     }
   } else if (g.phase === "filling" && g.elapsed >= 0.72) {
     enterGardenPhase("full");
-    showToast("Pełna konewka!", "waterCan", 1.05);
+    showToast(t("garden.canFull"), "waterCan", 1.05);
   } else if ((g.phase === "watering" || g.phase === "spill") && g.elapsed >= gardenPourTime) {
     if (g.phase === "watering") {
       run.caught++;
@@ -123,11 +123,11 @@ function updateGarden(dt) {
       if (run.caught === run.goal) {
         g.awakeAt = run.t;
         enterGardenPhase("awake");
-        finishRound("Drzewiec się obudził!", "gardenSapling");
+        finishRound(t("garden.awake"), "gardenSapling");
         return;
       }
       Sound.fx("catch", run.streak);
-      showToast("Drzewko rośnie!", "gardenSapling", 1.15);
+      showToast(t("garden.growing"), "gardenSapling", 1.15);
     }
     enterGardenPhase("empty");
   }
@@ -135,7 +135,7 @@ function updateGarden(dt) {
 function gardenChoiceMarkup(question, side) {
   const [art, label] = question.types[side],
     count = question.counts[side],
-    which = side === 0 ? "Lewa" : "Prawa";
+    description = t(side === 0 ? "garden.leftBox" : "garden.rightBox", { item: t(label), count });
   const tiles = Array.from(
     { length: count },
     () => '<img alt="" draggable="false" src="' + Art.url(art) + '">'
@@ -144,12 +144,8 @@ function gardenChoiceMarkup(question, side) {
     '<button type="button" class="garden-box" data-garden-side="' +
     side +
     '" aria-label="' +
-    which +
-    " skrzynka. " +
-    label +
-    ": " +
-    count +
-    '.">' +
+    description +
+    '">' +
     '<span class="garden-items" aria-hidden="true">' +
     tiles +
     "</span></button>"
@@ -166,9 +162,10 @@ function showGardenQuestion() {
     "</div>" +
     '<div class="garden-question-foot"><button type="button" id="gardenListen" class="tool">' +
     Art.markup("sound") +
-    "Posłuchaj ponownie</button>" +
-    '<span class="garden-keys"><kbd>←</kbd> <kbd>→</kbd> wybór · <kbd>Enter</kbd> odpowiedź</span></div>';
-  dialog(gardenQuestions[q.kind], "gardenSapling", boxes, [], false);
+    t("garden.replay") + "</button>" +
+    '<span class="garden-keys"><kbd>←</kbd> <kbd>→</kbd> ' + t("garden.keyChoose") +
+    ' · <kbd>Enter</kbd> ' + t("garden.keyAnswer") + '</span></div>';
+  dialog(t(gardenQuestions[q.kind]), "gardenSapling", boxes, [], false);
   $("dialog")
     .querySelectorAll("[data-garden-side]")
     .forEach((b) => b.addEventListener("click", () => answerGarden(Number(b.dataset.gardenSide))));
@@ -195,9 +192,9 @@ function answerGarden(side) {
     g.mistakes++;
     run.streak = 0;
     g.spillAt = run.t;
-    showToast("Woda wylała się obok drzewka", "waterCan", 2.1);
+    showToast(t("garden.spilled"), "waterCan", 2.1);
   } else {
-    $("live").textContent = "Dobrze! Marcinka podlewa korzenie.";
+    $("live").textContent = t("garden.correct");
   }
   Sound.fx(correct ? "gardenPour" : "gardenSpill");
   canvas.focus({ preventScroll: true });

@@ -1,38 +1,7 @@
-const polishLetters = [
-  "A",
-  "Ą",
-  "B",
-  "C",
-  "Ć",
-  "D",
-  "E",
-  "Ę",
-  "F",
-  "G",
-  "H",
-  "I",
-  "J",
-  "K",
-  "L",
-  "Ł",
-  "M",
-  "N",
-  "Ń",
-  "O",
-  "Ó",
-  "P",
-  "R",
-  "S",
-  "Ś",
-  "T",
-  "U",
-  "W",
-  "Y",
-  "Z",
-  "Ź",
-  "Ż"
-];
-const tileKey = (i) => "lit" + String(i).padStart(2, "0");
+function tileKey(letter) {
+  const index = alphabets.pl.indexOf(letter);
+  return index < 0 ? "letter" + letter : "lit" + String(index).padStart(2, "0");
+}
 function shuffleItems(indices) {
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -40,12 +9,12 @@ function shuffleItems(indices) {
   }
   return indices;
 }
-function letterOrchard() {
+function letterDeck(letters) {
   // Spread accents through the bag, so even a short visit includes Polish characters.
   const marked = [],
     plain = [];
-  for (let i = 0; i < polishLetters.length; i++) {
-    (/[ĄĆĘŁŃÓŚŹŻ]/.test(polishLetters[i]) ? marked : plain).push(i);
+  for (const letter of letters) {
+    (/[ĄĆĘŁŃÓŚŹŻ]/.test(letter) ? marked : plain).push(letter);
   }
   shuffleItems(marked);
   shuffleItems(plain);
@@ -58,17 +27,43 @@ function letterOrchard() {
     if (marked.length) group.splice(Math.floor(Math.random() * (group.length + 1)), 0, marked.pop());
     deck.push(...group);
   }
-  return { deck, last: null, shown: null, showUntil: 0 };
+  return deck;
 }
-function presentLetter(i, replay = false) {
+function letterOrchard() {
+  return {
+    deck: letterDeck(alphabets[language]),
+    collected: new Set(),
+    last: null,
+    shown: null,
+    showUntil: 0
+  };
+}
+function switchAlphabet() {
+  const state = run.letters,
+    alphabet = alphabets[language];
+  fruits = fruits.filter((f) => alphabet.includes(f.letter));
+  const airborne = new Set(fruits.map((f) => f.letter));
+  state.deck = letterDeck([...alphabet].filter((c) => !state.collected.has(c) && !airborne.has(c)));
+  run.caught = [...alphabet].filter((c) => state.collected.has(c)).length;
+  run.goal = alphabet.length;
+  if (state.last && !alphabet.includes(state.last)) state.last = null;
+  state.shown = null;
+  finishCompleteAlphabet();
+}
+function finishCompleteAlphabet() {
+  if (run.letters && run.caught >= run.goal && mode === "playing")
+    finishRound(t("result.alphabet"), "lit00");
+}
+function presentLetter(letter, replay = false) {
   const state = run.letters;
   const show = () => {
-    state.shown = i;
+    state.shown = letter;
     state.showUntil = run.t + 1.85;
   };
-  if (!Sound.sayLetter(i, replay, show)) show();
+  if (!Sound.sayLetter(letter, replay, show)) show();
 }
 function nameCaughtLetter(f) {
+  run.letters.collected.add(f.letter);
   run.letters.last = f.letter;
   presentLetter(f.letter);
 }
@@ -82,7 +77,7 @@ function repeatLastLetter() {
 function drawLetterBubble() {
   const { shown, showUntil } = run.letters;
   if (shown === null || run.t >= showUntil) return;
-  const upper = polishLetters[shown],
+  const upper = shown,
     x = treeX() + 91,
     y = treeY() - 56;
   ctx.save();

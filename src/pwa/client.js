@@ -25,11 +25,16 @@ const orchardApp = (() => {
       return null;
     }
   }
+  function setOfflineStatus(key) {
+    const status = document.getElementById("offlineStatus");
+    status.dataset.i18n = key;
+    status.textContent = t(key);
+  }
   async function prepareOffline(pack, alreadySaved) {
     if (!enabled) return;
     const state = document.getElementById("offlineStatus");
     state.hidden = false;
-    state.textContent = "Zapisywanie do gry offline…";
+    setOfflineStatus("pwa.saving");
     try {
       if (!alreadySaved) {
         const cache = await caches.open(mediaCache);
@@ -64,12 +69,27 @@ const orchardApp = (() => {
         });
       }
       await navigator.serviceWorker.ready;
-      state.textContent = "Gotowa offline";
+      setOfflineStatus("pwa.ready");
       installUI();
     } catch (e) {
-      state.textContent = "Dostępna online";
+      setOfflineStatus("pwa.online");
       installUI();
     }
+  }
+  function showInstallHelp() {
+    const close = () => {
+      hideDialog();
+      document.getElementById("installapp").focus({ preventScroll: true });
+    };
+    dialogName = "install";
+    dialog(
+      t("pwa.install"),
+      "acorn",
+      "<p>" + t("pwa.ios") + "</p>",
+      [[t("button.gotIt"), "primary", close]],
+      true,
+      close
+    );
   }
   function bind() {
     if (!enabled) return;
@@ -84,19 +104,7 @@ const orchardApp = (() => {
           await prompt.userChoice;
         } catch (e) {}
       } else if (ios) {
-        const close = () => {
-          hideDialog();
-          document.getElementById("installapp").focus({ preventScroll: true });
-        };
-        dialogName = "install";
-        dialog(
-          "Zainstaluj grę",
-          "acorn",
-          "<p>W Safari otwórz Udostępnij i wybierz Do ekranu początkowego. Jeśli widzisz opcję Otwórz jako aplikację, włącz ją i stuknij Dodaj.</p>",
-          [["Rozumiem", "primary", close]],
-          true,
-          close
-        );
+        showInstallHelp();
       }
     });
   }
@@ -113,5 +121,5 @@ const orchardApp = (() => {
     const mode = matchMedia("(display-mode: standalone)");
     if (mode.addEventListener) mode.addEventListener("change", installUI);
   }
-  return { readSaved, prepareOffline, bind };
+  return { readSaved, prepareOffline, bind, showInstallHelp };
 })();

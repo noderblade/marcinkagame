@@ -74,7 +74,7 @@
   line-height: 1.05;
   margin: 5px 0 6px;
 }
-.phone-wide .herocopy h1 span {
+.phone-wide .herocopy h1 span:last-child {
   display: block;
 }
 .phone-wide .herocopy p {

@@ -2,8 +2,10 @@ const mediaFiles = new Map(),
   mediaURLs = new Map();
 let bootBusy = false,
   bootAttempts = 0;
-const mibFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const mib = (bytes) => mibFormat.format(bytes / 1048576);
+const mibFormats = Object.fromEntries(Object.keys(localeMessages).map(code => [
+  code, new Intl.NumberFormat(code, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+]));
+const mib = (bytes) => mibFormats[language].format(bytes / 1048576);
 function assetURL(name) {
   if (!mediaURLs.has(name)) mediaURLs.set(name, URL.createObjectURL(mediaFiles.get(name)));
   return mediaURLs.get(name);
@@ -45,11 +47,11 @@ function xhrPack(retry) {
     xhr.onload = () => {
       clearTimeout(timer);
       if (xhr.status === 200 && xhr.response) resolve(new Uint8Array(xhr.response));
-      else reject(new Error("Serwer zwrócił HTTP " + xhr.status + "."));
+      else reject(new Error(t("boot.http", { status: xhr.status })));
     };
     xhr.onerror = xhr.onabort = () => {
       clearTimeout(timer);
-      reject(new Error("Nie udało się pobrać całego pliku gry."));
+      reject(new Error(t("boot.downloadFailed")));
     };
     watch();
     xhr.send();
@@ -76,8 +78,8 @@ async function fetchPack(retry) {
       cache: retry ? "reload" : "default",
       signal: ctl.signal
     });
-    if (!response.ok) throw new Error("Serwer zwrócił HTTP " + response.status + ".");
-    if (!response.body) throw new Error("Serwer przesłał pustą odpowiedź.");
+    if (!response.ok) throw new Error(t("boot.http", { status: response.status }));
+    if (!response.body) throw new Error(t("boot.empty"));
     const reader = response.body.getReader(),
       bytes = new Uint8Array(packageInfo.size);
     let received = 0;
@@ -88,7 +90,7 @@ async function fetchPack(retry) {
         watch();
         if (received + part.value.length > bytes.length) {
           await reader.cancel();
-          throw new Error("Plik na serwerze ma inny rozmiar niż oczekiwany.");
+          throw new Error(t("boot.wrongSize"));
         }
         bytes.set(part.value, received);
         received += part.value.length;
@@ -98,10 +100,10 @@ async function fetchPack(retry) {
       reader.releaseLock();
     }
     if (received !== bytes.length)
-      throw new Error("Pobieranie zakończyło się przed odebraniem całego pliku.");
+      throw new Error(t("boot.incompleteDownload"));
     return bytes;
   } catch (err) {
-    if (err.name === "AbortError") throw new Error("Połączenie przestało przesyłać dane.");
+    if (err.name === "AbortError") throw new Error(t("boot.timeout"));
     throw err;
   } finally {
     clearTimeout(timer);
@@ -114,21 +116,21 @@ async function embeddedPack(element) {
   let n = 0;
   for (let offset = 0; offset < str.length; offset += stride) {
     const part = atob(str.slice(offset, offset + stride));
-    if (n + part.length > bytes.length) throw new Error("Niepoprawny rozmiar zapisanego pliku.");
+    if (n + part.length > bytes.length) throw new Error(t("boot.invalidSize"));
     for (let i = 0; i < part.length; i++) bytes[n++] = part.charCodeAt(i);
     showBytes(n);
     if (offset % (stride * 3) === 0) await new Promise((resolve) => setTimeout(resolve, 0));
   }
-  if (n !== bytes.length) throw new Error("Pobrany plik HTML jest niekompletny.");
+  if (n !== bytes.length) throw new Error(t("boot.incompleteHtml"));
   return bytes;
 }
 async function unpackMedia(bytes) {
   if (bytes.length !== packageInfo.size || String.fromCharCode(...bytes.subarray(0, 8)) !== "MARCINKA")
-    throw new Error("Pliki strony pochodzą z różnych wydań gry.");
+    throw new Error(t("boot.mixed"));
   if (window.crypto && crypto.subtle) {
     const digest = await crypto.subtle.digest("SHA-256", bytes);
     const hex = Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, "0")).join("");
-    if (hex !== packageInfo.sha) throw new Error("Zawartość paczki nie pasuje do tej wersji gry.");
+    if (hex !== packageInfo.sha) throw new Error(t("boot.checksum"));
   }
   const pack = new Blob([bytes]);
   let offset = 8;
@@ -136,7 +138,7 @@ async function unpackMedia(bytes) {
     mediaFiles.set(id, pack.slice(offset, offset + length, type));
     offset += length;
   }
-  if (offset !== bytes.length) throw new Error("Niepełny spis plików gry.");
+  if (offset !== bytes.length) throw new Error(t("boot.index"));
   return pack;
 }
 async function decodeVisuals() {
@@ -144,7 +146,7 @@ async function decodeVisuals() {
   const total = entries.length + 1;
   let done = 0;
   function counted() {
-    document.getElementById("bootdetail").textContent = "Gotowe zasoby: " + ++done + " / " + total;
+    document.getElementById("bootdetail").textContent = t("boot.resources", { count: ++done, total });
   }
   const tasks = entries.map(
     ([id]) =>
@@ -158,7 +160,7 @@ async function decodeVisuals() {
         };
         img.onerror = () => {
           img.onload = img.onerror = null;
-          fail(new Error("Nie udało się odczytać ilustracji."));
+          fail(new Error(t("boot.badArt")));
         };
         img.src = assetURL(id);
       })
@@ -186,21 +188,21 @@ async function enterOrchard() {
     again = document.getElementById("tryagain");
   again.hidden = true;
   document.getElementById("bootcard").setAttribute("aria-busy", "true");
-  phase.textContent = embedded ? "Wczytywanie gry…" : "Pobieranie gry…";
+  phase.textContent = embedded ? t("boot.reading") : t("boot.downloading");
   showBytes(0);
   try {
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
     if (!embedded && location.protocol === "file:")
-      throw new Error("Otwórz stronę na serwerze lub uruchom osobny plik Marcinka.html.");
+      throw new Error(t("boot.openStandalone"));
     const saved = embedded || retry ? null : await orchardApp.readSaved();
-    if (saved) phase.textContent = "Wczytywanie z urządzenia…";
+    if (saved) phase.textContent = t("boot.cached");
     const bytes = saved
       ? new Uint8Array(await saved.arrayBuffer())
       : await (embedded ? embeddedPack(embedded) : fetchPack(retry));
     showBytes(packageInfo.size);
-    phase.textContent = "Sprawdzanie pliku…";
+    phase.textContent = t("boot.check");
     const pack = await unpackMedia(bytes);
-    phase.textContent = "Przygotowywanie ilustracji…";
+    phase.textContent = t("boot.art");
     await decodeVisuals();
     initializeMenu();
     uiReady = true;
@@ -218,9 +220,9 @@ async function enterOrchard() {
     mediaURLs.clear();
     mediaFiles.clear();
     for (const key of Object.keys(pictures)) delete pictures[key];
-    phase.textContent = "Nie udało się wczytać gry";
+    phase.textContent = t("boot.failed");
     document.getElementById("bootdetail").textContent =
-      err.message === "Failed to fetch" ? "Sprawdź połączenie i spróbuj ponownie." : err.message;
+      err.message === "Failed to fetch" ? t("boot.retryHint") : err.message;
     again.hidden = false;
     return false;
   } finally {

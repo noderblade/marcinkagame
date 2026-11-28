@@ -1,6 +1,7 @@
 function initializeMenu() {
   for (const el of document.querySelectorAll("[data-art]")) Art.assign(el, el.dataset.art);
   applyLevels();
+  syncLanguagePickers();
   soundLabel();
   syncFullButton();
   renderMenu();

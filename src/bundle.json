@@ -26,6 +26,7 @@
     "render/garden.js",
     "ui/menu.js",
     "ui/dialogs.js",
+    "ui/language.js",
     "ui/controls.js",
     "main.js"
   ]

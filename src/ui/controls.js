@@ -3,22 +3,22 @@ async function toggleFull() {
     if (gameDisplay.element()) await gameDisplay.leave();
     else if (!gameDisplay.full() && gameDisplay.available()) await gameDisplay.enter();
   } catch (e) {
-    $("live").textContent = "Przeglądarka zachowała obecny tryb ekranu.";
+    $("live").textContent = t("screen.kept");
   }
 }
 function syncFullButton() {
   const button = $("full"),
     on = Boolean(gameDisplay.element());
   button.hidden = !gameDisplay.available() || (gameDisplay.full() && !on);
-  button.setAttribute("aria-label", on ? "Zamknij pełny ekran" : "Pełny ekran");
-  button.title = on ? "Zamknij pełny ekran (F)" : "Pełny ekran (F)";
+  button.setAttribute("aria-label", on ? t("screen.exit") : t("screen.full"));
+  button.title = on ? t("screen.exitKey") : t("screen.fullKey");
   Art.assign(button.querySelector("img"), on ? "shrink" : "full");
 }
 function handleDialogKey(e) {
   if (dialogName === "gardenQuiz" && gardenDialogKey(e)) return;
   if (e.key === "Tab") {
     const buttons = Array.from(
-      $("dialog").querySelectorAll("button:not([disabled]),input:not([disabled]),summary,a[href]")
+      $("dialog").querySelectorAll("button:not([disabled]),input:not([disabled]),select:not([disabled]),summary,a[href]")
     );
     if (!buttons.length) return;
     if (e.shiftKey && document.activeElement === buttons[0]) {
@@ -54,7 +54,7 @@ $("boards").addEventListener("click", (e) => {
   $("boards")
     .querySelector('[data-index="' + chosen + '"]')
     .focus({ preventScroll: true });
-  $("live").textContent = "Wybrana plansza to " + chapters[chosen].name;
+  $("live").textContent = t("menu.selected", { name: chapters[chosen].name });
   primeAudio();
   Sound.play(chosen);
   Sound.fx("tap");
@@ -87,6 +87,7 @@ document.addEventListener("fullscreenchange", syncFullButton);
 document.addEventListener("webkitfullscreenchange", syncFullButton);
 gameDisplay.fullMode.addEventListener?.("change", syncFullButton);
 window.addEventListener("keydown", (e) => {
+  if (e.target.closest?.(".language-select")) return;
   if (!uiReady || e.altKey || e.metaKey || e.ctrlKey) return;
   if ((e.code === "KeyM" || e.code === "KeyN") && !e.repeat) {
     e.preventDefault();

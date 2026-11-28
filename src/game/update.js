@@ -100,7 +100,7 @@ function update(dt) {
     run.frozenUntil = 0;
     burst(player.x, FLOOR - 52, "frost");
     Sound.fx("thaw");
-    showToast("Lód puścił!", "winter", 1.35);
+    showToast(t("event.thaw"), "winter", 1.35);
     refreshHUD();
   }
   if (run.frozenUntil) refreshHUD();
