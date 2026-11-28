@@ -1,0 +1,602 @@
+[
+  {
+    "id": "sunlight",
+    "topic": "sky",
+    "pl": "Światło Słońca leci do Ziemi około ośmiu minut. Promień, który właśnie wpada przez okno, wyruszył w drogę, zanim usłyszałeś tę ciekawostkę!",
+    "en": "Sunlight takes about eight minutes to reach Earth. The sunbeam coming through your window set off before you heard this fact!"
+  },
+  {
+    "id": "moonlight",
+    "topic": "sky",
+    "pl": "Księżyc świeci pożyczonym światłem. Jego skały odbijają część światła Słońca w naszą stronę.",
+    "en": "The Moon shines with borrowed light. Its rocks reflect some of the Sun's light back towards us."
+  },
+  {
+    "id": "phases",
+    "topic": "sky",
+    "pl": "Księżyc jest kulisty nawet wtedy, kiedy wygląda jak rogalik. Widzimy wtedy tylko wąski kawałek jego oświetlonej połowy.",
+    "en": "The Moon is round even when it looks like a little crescent. At that point we see only a sliver of its sunlit half."
+  },
+  {
+    "id": "eclipse",
+    "topic": "sky",
+    "pl": "Podczas zaćmienia Słońca cień Księżyca pada na Ziemię. Dlatego zaćmienie widać tylko z części naszej planety.",
+    "en": "During a solar eclipse the Moon casts a shadow on Earth. That is why only part of our planet gets to see the eclipse."
+  },
+  {
+    "id": "shooting-star",
+    "topic": "sky",
+    "pl": "Spadająca gwiazda to świetlista smuga. Powstaje, gdy okruszek z kosmosu wpada z wielką prędkością w atmosferę Ziemi.",
+    "en": "A shooting star is a streak of light. It appears when a speck from space rushes into Earth's atmosphere."
+  },
+  {
+    "id": "constellations",
+    "topic": "sky",
+    "pl": "Gwiazdy w gwiazdozbiorze wyglądają jak kropki na jednej kartce. W rzeczywistości jedne mogą być znacznie dalej od nas niż inne.",
+    "en": "The stars in a constellation look like dots on one sheet of paper. In space some of those stars can be much farther away than others."
+  },
+  {
+    "id": "twinkle",
+    "topic": "sky",
+    "pl": "Gwiazdy migoczą, bo ich światło przechodzi przez poruszające się warstwy powietrza. To trochę jak oglądanie monety przez falującą wodę.",
+    "en": "Stars twinkle because their light passes through moving layers of air. It is a little like looking at a coin through rippling water."
+  },
+  {
+    "id": "space-sound",
+    "topic": "sky",
+    "pl": "W pustej przestrzeni między planetami krzyk nie dotarłby do drugiej osoby. Dźwięk potrzebuje czegoś, co może drgać, na przykład powietrza.",
+    "en": "In the empty space between planets a shout could never reach another person. Sound needs something that can vibrate, such as air."
+  },
+  {
+    "id": "space-station",
+    "topic": "sky",
+    "pl": "Astronauci na stacji kosmicznej unoszą się, choć działa tam grawitacja. Razem ze stacją bez przerwy spadają wokół Ziemi.",
+    "en": "Astronauts float on the space station even though gravity is pulling them. They and the station are falling around Earth together."
+  },
+  {
+    "id": "aurora",
+    "topic": "sky",
+    "pl": "Zorza polarna przypomina kolorową kurtynę. Wysoko nad Ziemią rozpędzone cząstki sprawiają, że gazy w powietrzu zaczynają świecić.",
+    "en": "An aurora looks like a curtain of colour. High above Earth, fast particles make the gases in the air glow."
+  },
+  {
+    "id": "mercury",
+    "topic": "planets",
+    "pl": "Na Merkurym urodziny wypadałyby mniej więcej co osiemdziesiąt osiem ziemskich dni. Tyle trwa jedno okrążenie Słońca przez tę planetę.",
+    "en": "On Mercury you would have a birthday roughly every eighty-eight Earth days. That is how long the planet takes to go around the Sun."
+  },
+  {
+    "id": "venus",
+    "topic": "planets",
+    "pl": "Wenus obraca się wokół własnej osi tak wolno, że jeden pełny obrót trwa dłużej niż jej podróż dookoła Słońca.",
+    "en": "Venus spins so slowly that it takes longer to turn all the way around once than to travel all the way around the Sun."
+  },
+  {
+    "id": "mars-rust",
+    "topic": "planets",
+    "pl": "Dlaczego Mars jest czerwonawy? W marsjańskim pyle są związki żelaza podobne do rdzy na starym gwoździu.",
+    "en": "Why does Mars look reddish? Its dust contains iron compounds like the rust on an old nail."
+  },
+  {
+    "id": "mars-volcano",
+    "topic": "planets",
+    "pl": "Na Marsie wznosi się góra znacznie wyższa od najwyższych szczytów Ziemi. To olbrzymi wulkan o nazwie Olympus Mons.",
+    "en": "Mars has a mountain much taller than the highest peaks on Earth. It is a giant volcano called Olympus Mons."
+  },
+  {
+    "id": "jupiter-storm",
+    "topic": "planets",
+    "pl": "Wielka Czerwona Plama na Jowiszu to potężna burza. Jej chmury wirują od pokoleń ziemskich obserwatorów.",
+    "en": "Jupiter's Great Red Spot is a mighty storm. Its clouds have been swirling for generations of people watching from Earth."
+  },
+  {
+    "id": "saturn",
+    "topic": "planets",
+    "pl": "Pierścienie Saturna z daleka wyglądają jak obręcze. Z bliska zobaczyłbyś mnóstwo osobnych kawałków lodu, które krążą wokół planety.",
+    "en": "Saturn's rings look like solid hoops from far away. Up close you would see countless separate pieces of ice orbiting the planet."
+  },
+  {
+    "id": "uranus",
+    "topic": "planets",
+    "pl": "Uran krąży wokół Słońca przechylony niemal na bok. Wyobraź sobie wirujący bączek z osią skierowaną prawie poziomo!",
+    "en": "Uranus travels around the Sun tipped almost on its side. Imagine a spinning top with its axle pointing almost sideways!"
+  },
+  {
+    "id": "neptune",
+    "topic": "planets",
+    "pl": "Na Neptunie wiatry potrafią przekraczać tysiąc kilometrów na godzinę. Ścigają się wysoko w chmurach tej odległej planety.",
+    "en": "Winds on Neptune can blow faster than a thousand kilometres an hour. They race through the clouds of that distant planet."
+  },
+  {
+    "id": "asteroids",
+    "topic": "planets",
+    "pl": "Między Marsem a Jowiszem krąży mnóstwo skalistych asteroid. Dzielą je zwykle tak duże odległości, że statek ma między nimi dużo miejsca.",
+    "en": "Many rocky asteroids orbit between Mars and Jupiter. They are usually so far apart that a spacecraft has plenty of room between them."
+  },
+  {
+    "id": "comet",
+    "topic": "planets",
+    "pl": "Gdy kometa zbliża się do Słońca, uwalnia gaz i pył. Jej gazowy warkocz wskazuje kierunek od Słońca, nawet gdy kometa już się oddala.",
+    "en": "As a comet nears the Sun, it releases gas and dust. Its gas tail points away from the Sun even as the comet travels back out."
+  },
+  {
+    "id": "cloud",
+    "topic": "weather",
+    "pl": "Chmura składa się z maleńkich kropelek wody lub kryształków lodu. Sama para wodna jest niewidoczna.",
+    "en": "A cloud is made of tiny water droplets or ice crystals. Water vapour itself is invisible."
+  },
+  {
+    "id": "fog",
+    "topic": "weather",
+    "pl": "Mgła to chmura przy samej ziemi. W mglisty poranek możesz dosłownie pójść na spacer wewnątrz chmury.",
+    "en": "Fog is a cloud resting at ground level. On a foggy morning you can literally go for a walk inside a cloud."
+  },
+  {
+    "id": "thunder",
+    "topic": "weather",
+    "pl": "Błysk i grzmot pochodzą od tego samego pioruna. Błysk widzisz wcześniej, bo światło dociera do ciebie znacznie szybciej niż dźwięk.",
+    "en": "The flash and the thunder come from the same lightning bolt. You see the flash first because light reaches you much faster than sound."
+  },
+  {
+    "id": "snowflake",
+    "topic": "weather",
+    "pl": "Kryształy śniegu często mają sześć ramion. Ich kształt bierze się ze sposobu, w jaki cząsteczki wody układają się w lodzie.",
+    "en": "Snow crystals often have six arms. Their shape comes from the way water molecules fit together in ice."
+  },
+  {
+    "id": "dew",
+    "topic": "weather",
+    "pl": "Poranna rosa nie musi spadać z nieba. Para wodna z powietrza zmienia się w kropelki na chłodnym źdźble trawy.",
+    "en": "Morning dew does not have to fall from the sky. Water vapour in the air turns into droplets on a cool blade of grass."
+  },
+  {
+    "id": "hail",
+    "topic": "weather",
+    "pl": "W chmurze burzowej silny prąd powietrza może unosić bryłkę lodu. Kiedy przymarzają do niej kolejne krople, rośnie gradzina.",
+    "en": "Inside a storm cloud a strong current of air can hold up a lump of ice. More droplets freeze onto it, making a hailstone grow."
+  },
+  {
+    "id": "wind",
+    "topic": "weather",
+    "pl": "Powietrze ma ciężar i wywiera nacisk. Różnice tego nacisku wprawiają powietrze w ruch i właśnie ten ruch czujemy jako wiatr.",
+    "en": "Air has weight and pushes on things. Differences in that pressure set the air moving, and we feel that movement as wind."
+  },
+  {
+    "id": "rainbow",
+    "topic": "weather",
+    "pl": "Każdy obserwator widzi własną tęczę. Ktoś stojący kilka kroków dalej widzi światło docierające do jego oczu z innych kropelek.",
+    "en": "Each person sees their own rainbow. Someone a few steps away sees light reaching their eyes from different droplets."
+  },
+  {
+    "id": "seasons",
+    "topic": "weather",
+    "pl": "Latem dni są dłuższe, bo oś Ziemi jest pochylona. Gdy nasza półkula przechyla się ku Słońcu, dłużej pozostajemy w jego świetle.",
+    "en": "Summer days are longer because Earth's axis is tilted. When our half of the planet leans towards the Sun, we spend longer in its light."
+  },
+  {
+    "id": "raindrop",
+    "topic": "weather",
+    "pl": "Małe krople deszczu są prawie kuliste. Większe krople powietrze spłaszcza od dołu, więc bardziej przypominają bułeczki niż łezki.",
+    "en": "Small raindrops are nearly round. Air flattens larger ones underneath, so they look more like little buns than teardrops."
+  },
+  {
+    "id": "magma",
+    "topic": "earth",
+    "pl": "Pod ziemią stopiona skała nazywa się magmą. Gdy wypłynie na powierzchnię, ta sama gorąca skała dostaje nową nazwę. To lawa!",
+    "en": "Melted rock underground is called magma. When it reaches the surface, the same hot rock gets a new name. It is lava!"
+  },
+  {
+    "id": "pumice",
+    "topic": "earth",
+    "pl": "Niektóre kawałki pumeksu unoszą się na wodzie. Ta wulkaniczna skała ma w środku tyle małych pęcherzyków gazu, że może pływać.",
+    "en": "Some pieces of pumice float on water. This volcanic rock is so full of tiny gas bubbles that it can stay afloat."
+  },
+  {
+    "id": "footprint",
+    "topic": "earth",
+    "pl": "Odcisk stopy dinozaura może stać się skamieniałością. Muł zachowuje kształt śladu, a z czasem może zmienić się w skałę.",
+    "en": "A dinosaur footprint can become a fossil. Mud holds the shape of a track and can turn into rock over time."
+  },
+  {
+    "id": "plates",
+    "topic": "earth",
+    "pl": "Kontynenty wciąż wędrują. Płyty, na których leżą, zwykle przesuwają się tylko o kilka centymetrów w ciągu roku.",
+    "en": "The continents are still on the move. The plates carrying them usually shift only a few centimetres in a year."
+  },
+  {
+    "id": "river-pebbles",
+    "topic": "earth",
+    "pl": "Otoczaki w rzece bywają gładkie i okrągłe. Wędrując z nurtem, obijają się o dno i o siebie, aż ich ostre krawędzie się ścierają.",
+    "en": "River pebbles are often smooth and round. As they travel downstream they bump into the riverbed and each other, wearing away their sharp edges."
+  },
+  {
+    "id": "dunes",
+    "topic": "earth",
+    "pl": "Wydma może wędrować, chociaż nie ma nóg. Wiatr przenosi piasek po jednym zboczu, a ziarenka zsypują się po drugiej stronie.",
+    "en": "A sand dune can travel without any legs. Wind carries sand up one slope and the grains tumble down the other side."
+  },
+  {
+    "id": "caves",
+    "topic": "earth",
+    "pl": "Kropla po kropli w jaskini powstaje kamienny sopel. Kapiąca woda zostawia na suficie odrobinę minerału i tak rośnie stalaktyt.",
+    "en": "Drip by drip, a stone icicle can form in a cave. Water leaves a tiny bit of mineral on the ceiling and a stalactite grows."
+  },
+  {
+    "id": "icebergs",
+    "topic": "earth",
+    "pl": "Gdy góra lodowa pływa, widać tylko mały kawałek. Około dziewięciu dziesiątych jej objętości kryje się pod wodą.",
+    "en": "Only a small part of a floating iceberg is easy to see. About nine tenths of its volume lies below the water."
+  },
+  {
+    "id": "aquifer",
+    "topic": "earth",
+    "pl": "Pod ziemią woda często wypełnia malutkie szczeliny i przerwy między ziarnami piasku. Nie potrzebuje podziemnego jeziora, żeby tam płynąć.",
+    "en": "Underground water often fills tiny cracks and the gaps between grains of sand. It can flow there without a hidden lake."
+  },
+  {
+    "id": "tree-rings",
+    "topic": "earth",
+    "pl": "W klimacie z wyraźnymi porami roku pień drzewa zwykle dodaje jeden słój rocznie. Szerokość słojów może zdradzić, kiedy drzewu dobrze się rosło.",
+    "en": "In places with distinct seasons a tree trunk usually adds one growth ring a year. Ring widths can give clues about when the tree grew well."
+  },
+  {
+    "id": "tides",
+    "topic": "ocean",
+    "pl": "Morze podnosi się i opada głównie dzięki przyciąganiu Księżyca. Słońce też ma swój udział w przypływach i odpływach.",
+    "en": "The sea rises and falls mainly because of the Moon's pull. The Sun plays a part in the tides as well."
+  },
+  {
+    "id": "salt",
+    "topic": "ocean",
+    "pl": "Rzeki niosą do morza maleńkie ilości rozpuszczonych soli ze skał. Gdy woda z oceanu paruje, sól zostaje na miejscu.",
+    "en": "Rivers carry small amounts of dissolved salts from rocks to the sea. When ocean water evaporates, the salt stays behind."
+  },
+  {
+    "id": "deep-sea",
+    "topic": "ocean",
+    "pl": "W głębokim oceanie panuje noc także w południe. Światło słoneczne słabnie tak szybko pod wodą, że nie sięga głębin.",
+    "en": "In the deep ocean it is night even at noon. Sunlight fades so quickly in water that it never reaches the deep sea."
+  },
+  {
+    "id": "sea-light",
+    "topic": "ocean",
+    "pl": "Niektóre meduzy wytwarzają własne światło. W ich ciele zachodzi reakcja chemiczna, która rozświetla ciemną wodę.",
+    "en": "Some jellyfish make their own light. A chemical reaction inside their bodies lights up the dark water."
+  },
+  {
+    "id": "coral",
+    "topic": "ocean",
+    "pl": "Rafa koralowa powstaje dzięki maleńkim zwierzętom zwanym polipami. Budują twarde szkielety, a na nich osiedlają się kolejne pokolenia.",
+    "en": "A coral reef is built by tiny animals called polyps. They make hard skeletons, and new generations settle on top."
+  },
+  {
+    "id": "blue-whale",
+    "topic": "ocean",
+    "pl": "Największym znanym zwierzęciem jest płetwal błękitny. Ten olbrzym odcedza z wody maleńkie skorupiaki przy pomocy fiszbinów zwisających z pyska.",
+    "en": "The largest known animal is the blue whale. This giant strains tiny crustaceans from the water with plates of baleen hanging from its upper jaw."
+  },
+  {
+    "id": "octopus",
+    "topic": "ocean",
+    "pl": "Ośmiornica ma trzy serca. Dwa pompują krew do skrzeli, a trzecie tłoczy ją do reszty ciała.",
+    "en": "An octopus has three hearts. Two pump blood to the gills, and the third sends it to the rest of the body."
+  },
+  {
+    "id": "seahorse",
+    "topic": "ocean",
+    "pl": "U koników morskich to tata nosi rozwijające się młode. Samica przekazuje mu jaja do specjalnej torby na brzuchu.",
+    "en": "Among seahorses it is the father who carries the developing young. The female puts her eggs in a special pouch on his belly."
+  },
+  {
+    "id": "kelp",
+    "topic": "ocean",
+    "pl": "Podwodny las może składać się z wielkich brunatnic. Zamiast korzeni mają chwytniki, którymi trzymają się skał.",
+    "en": "An underwater forest can be made of giant brown algae called kelp. Instead of roots they have holdfasts that grip the rocks."
+  },
+  {
+    "id": "sea-otter",
+    "topic": "ocean",
+    "pl": "Wydra morska potrafi używać narzędzi. Leżąc na plecach, kładzie kamień na piersi i rozbija o niego twardą muszlę.",
+    "en": "A sea otter can use tools. Floating on its back, it puts a stone on its chest and cracks a hard shell against it."
+  },
+  {
+    "id": "bat",
+    "topic": "animals",
+    "pl": "Wiele nietoperzy wysyła w ciemność bardzo wysokie dźwięki. Z czasu powrotu echa potrafią wywnioskować, jak daleko jest owad.",
+    "en": "Many bats send very high sounds into the dark. From the time it takes the echo to return they can tell how far away an insect is."
+  },
+  {
+    "id": "butterfly",
+    "topic": "animals",
+    "pl": "Motyl ma narządy smaku także na stopach. Dzięki nim samica może sprawdzić liść, zanim złoży na nim jaja.",
+    "en": "A butterfly has taste sensors on its feet. A female can use them to check a leaf before laying her eggs on it."
+  },
+  {
+    "id": "penguin",
+    "topic": "animals",
+    "pl": "Pod wodą pingwin porusza skrzydłami jak płetwami. Dzięki nim potrafi wykonywać szybkie zakręty w pogoni za rybami.",
+    "en": "Underwater a penguin uses its wings as flippers. They help it make quick turns as it chases fish."
+  },
+  {
+    "id": "owl",
+    "topic": "animals",
+    "pl": "U płomykówki jedno ucho jest wyżej niż drugie. Różnica w tym, jak odbierają dźwięk, pomaga sowie znaleźć mysz nawet po ciemku.",
+    "en": "A barn owl has one ear higher than the other. Differences in what the two ears hear help the owl locate a mouse even in the dark."
+  },
+  {
+    "id": "bees",
+    "topic": "animals",
+    "pl": "Pszczoła miodna może zatańczyć w ulu wiadomość o pożywieniu. Kierunek i długość części tańca podpowiadają innym, dokąd lecieć.",
+    "en": "A honeybee can dance a message about food inside its hive. The direction and length of part of the dance tell other bees where to fly."
+  },
+  {
+    "id": "elephant",
+    "topic": "animals",
+    "pl": "Trąba słonia to wydłużony nos połączony z górną wargą. Tym samym narządem słoń potrafi powąchać kwiat i delikatnie go podnieść.",
+    "en": "An elephant's trunk is a long nose joined to its upper lip. The elephant can use the same trunk to smell a flower and gently pick it up."
+  },
+  {
+    "id": "frog",
+    "topic": "animals",
+    "pl": "Żaba zaczyna życie jako kijanka, która zwykle oddycha skrzelami. Podczas przemiany wyrastają jej nogi, a ogon stopniowo znika.",
+    "en": "A frog starts life as a tadpole that usually breathes with gills. As it changes, legs grow and the tail gradually disappears."
+  },
+  {
+    "id": "spider-silk",
+    "topic": "animals",
+    "pl": "Jeden pająk może wytwarzać różne rodzaje nici. Z jednych buduje rusztowanie sieci, a z innych robi lepką pułapkę.",
+    "en": "One spider can make different kinds of silk. It uses some threads for the frame of its web and others for a sticky trap."
+  },
+  {
+    "id": "polar-bear",
+    "topic": "animals",
+    "pl": "Pod jasnym futrem niedźwiedzia polarnego kryje się ciemna skóra. Same włosy nie mają białego barwnika, a jasny wygląd zawdzięczają rozpraszaniu światła.",
+    "en": "A polar bear has dark skin beneath its pale coat. The hairs have no white pigment and look pale because they scatter light."
+  },
+  {
+    "id": "dragonfly",
+    "topic": "animals",
+    "pl": "Ważka przez pierwszą część życia mieszka pod wodą. Dopiero gdy jako dorosły owad wyjdzie z ostatniej wylinki, rozprostowuje skrzydła.",
+    "en": "A dragonfly spends the first part of its life underwater. Only when the adult insect emerges from its last old skin does it unfold its wings."
+  },
+  {
+    "id": "leaf-sugar",
+    "topic": "plants",
+    "pl": "Liść to mała fabryka cukru. Korzystając ze światła, roślina łączy wodę z dwutlenkiem węgla i wytwarza pokarm.",
+    "en": "A leaf is a tiny sugar factory. Using light, a plant combines water with carbon dioxide to make food."
+  },
+  {
+    "id": "stomata",
+    "topic": "plants",
+    "pl": "Liście mają maleńkie otworki otoczone parą komórek. Kiedy te komórki zmieniają kształt, otworek może się otworzyć lub zamknąć.",
+    "en": "Leaves have tiny openings surrounded by a pair of cells. When those cells change shape, the opening can open or close."
+  },
+  {
+    "id": "maple",
+    "topic": "plants",
+    "pl": "Owoc klonu ma skrzydełko i spada, kręcąc się jak śmigło. Dzięki temu wiatr może zanieść nasiono dalej od drzewa.",
+    "en": "A maple fruit has a wing and spins like a propeller as it falls. That gives the wind time to carry the seed farther from the tree."
+  },
+  {
+    "id": "burr",
+    "topic": "plants",
+    "pl": "Rzep łopianu ma na zewnątrz malutkie haczyki. Gdy przyczepi się do sierści zwierzęcia, owoce z nasionami jadą w środku na gapę.",
+    "en": "A burdock burr holds many tiny fruits. Hooks on its outside catch on an animal's fur, so the seeds inside hitch a ride."
+  },
+  {
+    "id": "pinecone",
+    "topic": "plants",
+    "pl": "Dojrzała szyszka sosny zwykle rozchyla łuski, gdy jest sucho. W wilgotnym powietrzu łuski potrafią znów się zamknąć.",
+    "en": "A ripe pine cone usually opens its scales in dry weather. In damp air the scales can close again."
+  },
+  {
+    "id": "cactus",
+    "topic": "plants",
+    "pl": "Ciernie kaktusa to przekształcone liście. U wielu kaktusów pracę zielonych liści przejmuje gruba łodyga, która magazynuje także wodę.",
+    "en": "Cactus spines are modified leaves. In many cacti the thick stem does the work of green leaves and stores water too."
+  },
+  {
+    "id": "fern",
+    "topic": "plants",
+    "pl": "Paproć nie ma kwiatów ani nasion. Na spodzie jej liści można często znaleźć drobne skupiska, w których powstają zarodniki.",
+    "en": "A fern has no flowers or seeds. On the underside of its leaves you can often find little clusters where spores are made."
+  },
+  {
+    "id": "mushroom",
+    "topic": "plants",
+    "pl": "Kapelusz i trzonek grzyba to tylko część całego organizmu. W ziemi albo w drewnie może się kryć rozległa sieć cienkich nitek zwana grzybnią.",
+    "en": "A mushroom's cap and stalk are only part of the whole organism. A spreading network of fine threads called mycelium can be hidden in soil or wood."
+  },
+  {
+    "id": "sunflower",
+    "topic": "plants",
+    "pl": "To, co wygląda jak jeden wielki kwiat słonecznika, składa się z wielu drobnych kwiatów. Każdy płodny kwiatek w środku może wydać jeden owoc.",
+    "en": "What looks like one big sunflower is made of many tiny flowers. Each fertile flower in the centre can produce one fruit."
+  },
+  {
+    "id": "flytrap",
+    "topic": "plants",
+    "pl": "Muchołówka ma na liściach czułe włoski. Zwykle potrzebuje dwóch szybkich dotknięć, żeby zatrzasnąć pułapkę.",
+    "en": "A Venus flytrap has sensitive hairs on its leaves. It usually takes two touches in quick succession to make the trap snap shut."
+  },
+  {
+    "id": "prism",
+    "topic": "light",
+    "pl": "Biały promień światła niesie wiele barw naraz. Szklany pryzmat odchyla je pod różnymi kątami i rozsuwa w kolorowy wachlarz.",
+    "en": "A beam of white light carries many colours together. A glass prism bends them by different amounts and spreads them into a fan of colour."
+  },
+  {
+    "id": "straw",
+    "topic": "light",
+    "pl": "Słomka w szklance wody wygląda czasem jak złamana. Światło zmienia kierunek na granicy wody i powietrza, więc oko widzi przesunięty obraz.",
+    "en": "A straw in a glass of water can look bent. Light changes direction where water meets air, so your eye sees a shifted image."
+  },
+  {
+    "id": "shadow",
+    "topic": "light",
+    "pl": "Przesuń dłoń bliżej lampki, a jej cień na ścianie urośnie. Ręka zasłania wtedy większą część rozchodzącej się wiązki światła.",
+    "en": "Move your hand closer to a lamp and its shadow on the wall grows. Your hand now blocks a larger part of the spreading beam of light."
+  },
+  {
+    "id": "periscope",
+    "topic": "light",
+    "pl": "Prosty peryskop ma dwa lusterka. Jedno odbija światło w dół rurki, a drugie kieruje je do oka, więc możesz zajrzeć ponad przeszkodą.",
+    "en": "A simple periscope has two mirrors. One sends light down a tube and the other directs it to your eye, letting you see over an obstacle."
+  },
+  {
+    "id": "pinhole",
+    "topic": "light",
+    "pl": "W ciemnym pudełku mały otworek może utworzyć odwrócony obraz. Promienie z góry przedmiotu przez otworek trafiają na dół przeciwległej ścianki.",
+    "en": "A tiny hole in a dark box can make an upside-down picture. Light from the top of an object travels through the hole to the bottom of the opposite wall."
+  },
+  {
+    "id": "bubbles",
+    "topic": "light",
+    "pl": "Kolory na bańce mydlanej powstają w bardzo cienkiej warstewce płynu. Kiedy warstewka spływa i zmienia grubość, barwy wędrują po bańce.",
+    "en": "The colours on a soap bubble form in a very thin film of liquid. As the film drains and its thickness changes, the colours travel over the bubble."
+  },
+  {
+    "id": "guitar",
+    "topic": "light",
+    "pl": "Kiedy szarpiesz strunę gitary, ona drga i wprawia w drgania powietrze. Im szybciej powtarzają się drgania, tym wyższy dźwięk słyszysz.",
+    "en": "When you pluck a guitar string it vibrates and makes the air vibrate too. The faster those vibrations repeat, the higher the note you hear."
+  },
+  {
+    "id": "echo",
+    "topic": "light",
+    "pl": "Echo to twój własny dźwięk, który do ciebie wraca. Jeśli odbije się od odległej skały, usłyszysz wyraźną przerwę między okrzykiem a echem.",
+    "en": "An echo is your own sound coming back to you. If it bounces off a distant cliff, you hear a clear gap between your shout and its echo."
+  },
+  {
+    "id": "conductor",
+    "topic": "light",
+    "pl": "Przyłóż ucho do jednego końca drewnianego stołu, gdy ktoś lekko stuknie w drugi. Drgania potrafią wędrować także przez lite drewno.",
+    "en": "Put your ear against one end of a wooden table while someone gently taps the other. Vibrations can travel through solid wood as well as air."
+  },
+  {
+    "id": "apparent-colour",
+    "topic": "light",
+    "pl": "Czerwony pomidor oświetlony białym światłem odsyła do oczu głównie światło czerwone. Pozostałe barwy w dużej części pochłania.",
+    "en": "A red tomato in white light sends mostly red light back to your eyes. It absorbs much of the light of other colours."
+  },
+  {
+    "id": "lever",
+    "topic": "forces",
+    "pl": "Huśtawka z deską opartą pośrodku działa jak dźwignia. Jeśli usiądziesz dalej od punktu podparcia, łatwiej podniesiesz osobę siedzącą po drugiej stronie.",
+    "en": "A seesaw is a lever. Sit farther from the pivot and the same weight produces a greater turning effect."
+  },
+  {
+    "id": "pulley",
+    "topic": "forces",
+    "pl": "Jedno nieruchome kółko z liną może zmienić kierunek siły. Ciągniesz linę w dół, a wiaderko na drugim końcu wędruje w górę.",
+    "en": "One fixed pulley can change the direction of a pull. You pull the rope down and a bucket on the other end rises up."
+  },
+  {
+    "id": "friction",
+    "topic": "forces",
+    "pl": "But odpycha ziemię do tyłu, a ziemia pcha but do przodu. Pomaga w tym tarcie, dlatego na gładkim lodzie tak trudno ruszyć biegiem.",
+    "en": "Your shoe pushes the ground backwards and the ground pushes your shoe forwards. Friction helps this happen, which is why starting to run on smooth ice is so tricky."
+  },
+  {
+    "id": "magnet",
+    "topic": "forces",
+    "pl": "Złam magnes w wyobraźni na dwie części. Każda połówka znów ma biegun północny i południowy, jak osobny mały magnes.",
+    "en": "Imagine snapping a magnet in two. Each half has a north pole and a south pole again, just like a little magnet of its own."
+  },
+  {
+    "id": "compass",
+    "topic": "forces",
+    "pl": "Igła kompasu jest małym magnesem. Ustawia się wzdłuż pola magnetycznego Ziemi, dlatego podróżnicy mogą dzięki niej odnaleźć kierunek.",
+    "en": "A compass needle is a little magnet. It lines up with Earth's magnetic field, which helps travellers find their way."
+  },
+  {
+    "id": "boat",
+    "topic": "forces",
+    "pl": "Kulka plasteliny tonie, ale z tej samej plasteliny możesz ulepić pływającą łódkę. Szeroki, pusty kadłub odsuwa więcej wody, zanim zatonie.",
+    "en": "A ball of modelling clay sinks, but the same clay can make a floating boat. A wide hollow hull can push aside more water before it goes under."
+  },
+  {
+    "id": "water-strider",
+    "topic": "forces",
+    "pl": "Nartnik biega po powierzchni stawu. Jego lekkie ciało i nogi odpychające wodę wykorzystują napięcie powierzchniowe, więc owad nie zapada się jak kamyk.",
+    "en": "A pond skater can run across a pond. Its light body and water-repellent legs make use of surface tension, so the insect does not sink like a stone."
+  },
+  {
+    "id": "balloon",
+    "topic": "forces",
+    "pl": "Potarty o włosy balonik może przyciągać skrawki papieru. Podczas pocierania przemieściły się maleńkie ładunki elektryczne.",
+    "en": "A balloon rubbed on hair can attract scraps of paper. Rubbing moved tiny electric charges from one surface to the other."
+  },
+  {
+    "id": "train-track",
+    "topic": "forces",
+    "pl": "Ogrzany kawałek metalu zwykle odrobinę się wydłuża. Na długim moście specjalne połączenia pozwalają częściom przesuwać się, gdy zmienia się temperatura.",
+    "en": "A piece of metal usually gets a little longer when heated. Special joints on a long bridge let its parts move as the temperature changes."
+  },
+  {
+    "id": "parachute",
+    "topic": "forces",
+    "pl": "Spadochron otwiera wielką czaszę nad skoczkiem. Powietrze stawia jej duży opór i dlatego skoczek opada wolniej.",
+    "en": "A parachute opens a large canopy above a jumper. The air pushes hard against it, slowing the jumper's fall."
+  },
+  {
+    "id": "pupil",
+    "topic": "body",
+    "pl": "Źrenica to otwór w kolorowej tęczówce oka. W półmroku zwykle się powiększa i wpuszcza więcej światła, zupełnie jak szerzej otwarte okno.",
+    "en": "The pupil is an opening in the coloured iris of your eye. In dim light it usually grows wider to let more light in, like opening a window."
+  },
+  {
+    "id": "ear-bones",
+    "topic": "body",
+    "pl": "W każdym uchu środkowym są trzy maleńkie kostki. Przenoszą drgania z błony bębenkowej dalej w głąb ucha.",
+    "en": "Each middle ear contains three tiny bones. They pass vibrations from the eardrum farther into the ear."
+  },
+  {
+    "id": "balance",
+    "topic": "body",
+    "pl": "W uchu wewnętrznym masz zakrzywione kanały wypełnione płynem. Gdy obracasz głowę, ruch płynu pomaga mózgowi wykryć ten obrót.",
+    "en": "Your inner ear has curved canals filled with fluid. When you turn your head, movement of the fluid helps your brain detect the turn."
+  },
+  {
+    "id": "heartbeat",
+    "topic": "body",
+    "pl": "Po przyłożeniu palców do nadgarstka możesz wyczuć puls. To fala biegnąca przez tętnice po każdym uderzeniu serca.",
+    "en": "If you place your fingers on your wrist you can feel a pulse. It is a wave travelling along the arteries after each heartbeat."
+  },
+  {
+    "id": "red-cells",
+    "topic": "body",
+    "pl": "Czerwone krwinki są jak maleńcy dostawcy. Zabierają tlen w płucach i przewożą go tam, gdzie pracują komórki twojego ciała.",
+    "en": "Red blood cells are tiny delivery workers. They pick up oxygen in the lungs and carry it to the working cells in your body."
+  },
+  {
+    "id": "diaphragm",
+    "topic": "body",
+    "pl": "Pod płucami znajduje się mięsień zwany przeponą. Gdy przepona kurczy się i obniża, w klatce piersiowej robi się więcej miejsca i powietrze wpływa do płuc.",
+    "en": "Below your lungs is a muscle called the diaphragm. When it tightens and moves down, your chest has more room and air flows into your lungs."
+  },
+  {
+    "id": "smell",
+    "topic": "body",
+    "pl": "W rozpoznawaniu smaku jabłka pomaga także nos. Kiedy żujesz, zapachy mogą docierać do nosa od strony ust.",
+    "en": "Your nose helps you recognise the flavour of an apple. When you chew, aromas can reach your nose from the back of your mouth."
+  },
+  {
+    "id": "muscles",
+    "topic": "body",
+    "pl": "Mięśnie poruszające łokciem pracują w parach. Jeden zgina rękę, a inny ją prostuje, bo mięsień potrafi ciągnąć kość.",
+    "en": "The muscles moving your elbow work in pairs. One bends your arm and another straightens it, because a muscle can pull on a bone."
+  },
+  {
+    "id": "goosebumps",
+    "topic": "body",
+    "pl": "Gdy masz gęsią skórkę, maleńkie mięśnie unoszą włoski. U futrzastych zwierząt nastroszona sierść pomaga zatrzymać warstwę ciepłego powietrza.",
+    "en": "When you get goosebumps, tiny muscles raise your hairs. In furry animals, fluffed-up fur helps trap a layer of warm air."
+  },
+  {
+    "id": "saliva",
+    "topic": "body",
+    "pl": "Trawienie kromki chleba zaczyna się już w ustach. Ślina zawiera enzym, który dzieli długie cząsteczki skrobi na mniejsze kawałki.",
+    "en": "Digesting a slice of bread begins in your mouth. Saliva contains an enzyme that cuts long starch molecules into smaller pieces."
+  }
+]

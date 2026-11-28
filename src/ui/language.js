@@ -36,7 +36,8 @@ function refreshLanguage() {
     if (mode === "playing" && run.digits) resumeLabSpeech();
     drawScene();
   }
-  if (dialogName === "gardenQuiz") showGardenQuestion();
+  if (dialogName === "libraryQuiz" || dialogName === "libraryFeedback") showLibraryPage();
+  else if (dialogName === "gardenQuiz") showGardenQuestion();
   else if (dialogName === "pause") pauseDialog();
   else if (dialogName === "help") openHelp(helpOrigin);
   else if (dialogName === "volume") openVolume();

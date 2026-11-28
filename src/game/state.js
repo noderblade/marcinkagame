@@ -34,6 +34,9 @@ function readProgress() {
     best: chapters.map((_, i) =>
       Number.isFinite(obj.best?.[i]) ? clamp(Math.round(obj.best[i]), 0, 99999) : 0
     ),
+    librarySeen: Array.isArray(obj.librarySeen)
+      ? [...new Set(obj.librarySeen.filter(id => libraryFacts.some(fact => fact.id === id)))]
+      : [],
     done: chapters.map((_, i) => obj.done?.[i] === true)
   };
 }
@@ -114,7 +117,8 @@ const anchors = [0.245, 0.235, 0.22, 0.225, 0.22, 0.26, 0.24],
   rimY = [0.49, 0.49, 0.49, 0.44, 0.287, 0.45, 0.43];
 function poseGeometry() {
   const i = poseIndex(),
-    img = pictures["girl" + i],
+    boy = run?.library ? libraryPoses[i] : null,
+    img = pictures[boy ? boy[0] : "girl" + i],
     h = 112,
     w = img ? (h * img.width) / img.height : 65;
   const bob = player.speed > 20 && i !== 4 ? Math.abs(Math.sin(player.phase * Math.PI)) * 0.95 : 0;
@@ -124,7 +128,7 @@ function poseGeometry() {
     bob -
     (player.jumpZ || 0) -
     (run?.knock ? Math.sin(Math.PI * run.knock.fraction) * 42 : 0);
-  return { i, img, w, h, top, left: -w * anchors[i], rim: top + h * rimY[i] };
+  return { i, img, w, h, top, left: -w * (boy ? boy[1] : anchors[i]), rim: top + h * (boy ? boy[2] : rimY[i]) };
 }
 function makeRound(i) {
   fitWorld();
@@ -171,6 +175,7 @@ function makeRound(i) {
   if (i === 10) run.letters = letterOrchard();
   if (i === 11) run.digits = digitLaboratory();
   if (i === 12) run.garden = makeGarden();
+  if (i === 13) run.library = makeLibrary();
   if (i === 8) run.storm = { leaves: [], debris: [], next: 3.0, bolt: null, thunderAt: 0, side: 1 };
   if (chapters[i].duration) run.transylvania = transylvanianNight();
   player = {

@@ -66,6 +66,7 @@ def common_fields(media: Cartridge, locales: dict) -> dict:
     order = json.loads(read(SRC / "bundle.json"))
     return {
         "GAME": bundle(order["scripts"]),
+        "LIBRARY_FACTS": compact(json.loads(read(SRC / "levels" / "library-facts.json"))),
         "LOCALES": compact(locales),
         "LANGUAGE": read(SRC / "platform" / "locale.js"),
         "STYLES": bundle(order["styles"]),

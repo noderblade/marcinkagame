@@ -13,9 +13,10 @@ const Sound = (() => {
       "transylvania",
       "letters",
       "digits",
-      "garden"
+      "garden",
+      "library"
     ],
-    keys = [67, 65, 60, 69, 62, 67, 58, 65, 62, 62, 70, 62, 67];
+    keys = [67, 65, 60, 69, 62, 67, 58, 65, 62, 62, 70, 62, 67, 64];
   const titles = [
     "music.spring",
     "music.summer",
@@ -29,7 +30,8 @@ const Sound = (() => {
     "music.castle",
     "music.letters",
     "music.lab",
-    "music.garden"
+    "music.garden",
+    "music.library"
   ];
   let ac, master, music, effects, strings, bell, noise, thunderBuffer;
   const clips = new Map(),
@@ -441,6 +443,7 @@ const Sound = (() => {
   }
   function setSpeaking(state) {
     speaking = state;
+    document.getElementById("dialog")?.classList.toggle("narrating", state);
     gate(music, volume(), state ? 0.022 : 0.085);
     if (fallback) fallback.volume = volume();
   }
@@ -472,6 +475,16 @@ const Sound = (() => {
   }
   function sayResult(total, onStart) {
     return sayClip("digits", "lab/result/" + total, false, onStart);
+  }
+  const recentLibraryClips = [];
+  function libraryLine(line) {
+    const name = "library/" + line;
+    const key = speechKey(name);
+    const index = recentLibraryClips.indexOf(key);
+    if (index >= 0) recentLibraryClips.splice(index, 1);
+    recentLibraryClips.push(key);
+    if (recentLibraryClips.length > 6) clips.delete(recentLibraryClips.shift());
+    return sayClip("library", name, false);
   }
   function gardenQuestion(kind, replay = false) {
     return sayClip("garden", "garden/" + kind, replay);
@@ -598,6 +611,7 @@ const Sound = (() => {
     prepareAddition,
     warmSceneAudio,
     gardenQuestion,
+    libraryLine,
     isSpeaking: () => speaking,
     interrupt,
     title(i) {

@@ -230,7 +230,9 @@ function refreshHUD() {
         ? gardenHint()
         : run.digits
           ? labHint()
-          : c.hint;
+          : run.library && run.library.first !== null
+            ? t("library.second", { digit: run.library.first })
+            : c.hint;
   if (hintStamp !== hint) {
     const showKey = run.level === 3 && !ice && !seconds;
     $("trail").hidden = showKey;

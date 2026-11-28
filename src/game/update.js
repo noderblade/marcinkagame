@@ -112,6 +112,8 @@ function update(dt) {
   if (run.transylvania) {
     updateTransylvania();
     refreshHUD();
+  } else if (run.library) {
+    if (!fruits.length && run.spawnIn <= 0) spawnFruit();
   } else if (run.digits) {
     if (!fruits.length && run.spawnIn <= 0 && run.t >= run.digits.showUntil && !Sound.isSpeaking())
       spawnFruit();

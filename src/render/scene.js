@@ -10,7 +10,9 @@ const facePlacement = [
   [525, 247, 148],
   [536, 251, 149],
   [535, 257, 145],
-  [510, 224, 139]
+  [510, 224, 139],
+  null, // The garden positions its growing tree dynamically.
+  [500, 170, 150]
 ];
 const treeX = () =>
   run?.garden ? gardenTreeX() : (W - 1000) / 2 + facePlacement[run ? run.level : 0][0];
@@ -600,6 +602,8 @@ function drawScene() {
     drawVigil();
     drawFace();
     drawQuakeDust();
+  } else if (run.library) {
+    drawLibraryScene();
   } else if (run.digits) {
     drawLabSignals();
     drawDigitalFace();
@@ -615,6 +619,7 @@ function drawScene() {
     drawGardenWater();
   } else drawPlayer();
   if (run.digits) drawBasketDigits();
+  if (run.library) drawLibraryBasket();
   for (const f of fruits) drawFruit(f);
   for (const p of particles) {
     ctx.globalAlpha = clamp((p.life / p.ttl) * 1.4, 0, 1);

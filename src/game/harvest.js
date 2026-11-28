@@ -92,6 +92,12 @@ function spawnFruit() {
     f.size = 61;
     f.sway = 7;
   }
+  if (run.library) {
+    f.digit = Math.floor(Math.random() * 10);
+    f.size = 49;
+    f.age = -0.42;
+    f.sway = 4;
+  }
   if (run.digits) {
     f.digit = nextLabDigit();
     f.size = 47;
@@ -142,6 +148,10 @@ function floatWord(x, y, value, color) {
 }
 function catchFruit(f, rim) {
   if (mode !== "playing") return;
+  if (run.library) {
+    catchLibraryDigit(f, rim);
+    return;
+  }
   if (run.digits) {
     catchLabDigit(f, rim);
     return;

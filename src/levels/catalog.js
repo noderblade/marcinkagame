@@ -177,6 +177,11 @@ function createChapters() {
       label: t("garden.label"),
       hint: t("garden.hint"),
       intro: t("garden.intro")
+    },
+    {
+      name: t("library.name"), icon: "book", goal: 8, goalText: t("library.goal"),
+      label: t("library.label"), types: ["digit"], base: 65, acc: 66,
+      hint: t("library.hint"), intro: t("library.intro")
     }
   ];
 }

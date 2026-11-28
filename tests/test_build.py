@@ -86,6 +86,30 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(sha256((self.web / name).read_bytes()).hexdigest(), digest, name)
         self.assertEqual({f.name for f in self.web.iterdir()}, required | {"sw.js", self.info["file"]})
 
+    def test_library_facts_and_all_spoken_questions(self):
+        facts = json.loads((ROOT / "src/levels/library-facts.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(facts), 100)
+        self.assertEqual(len({fact["id"] for fact in facts}), len(facts))
+        for code in ("pl", "en"):
+            self.assertEqual(len({fact[code] for fact in facts}), len(facts))
+            prefix = ("en/" if code == "en" else "") + "library/"
+            expected = {prefix + "facts/" + fact["id"] for fact in facts}
+            expected.add(prefix + "wrong")
+            for a in range(10):
+                for b in range(10):
+                    expected.add(f"{prefix}questions/plus-{a}-{b}")
+                    if a >= b:
+                        expected.add(f"{prefix}questions/minus-{a}-{b}")
+            actual = {key for key, mime, length in self.info["items"]
+                      if key.startswith(prefix) and mime == "audio/mpeg" and length > 1000}
+            self.assertEqual(actual, expected)
+            messages = json.loads((ROOT / "src/locales" / f"{code}.json").read_text(encoding="utf-8"))
+            self.assertTrue(all("library.topic." + fact["topic"] in messages for fact in facts))
+        media = {key for key, _, _ in self.info["items"]}
+        self.assertTrue({"world13", "preview13", "libraryPortrait", "boyIdle", "boyStepLeft",
+                         "boyStepRight", "boyCatch", "music/library"} <= media)
+        self.assertTrue({"libraryTopic-" + fact["topic"] for fact in facts} <= media)
+
     def test_locale_text_manifests_and_voice_inventory(self):
         locales = {code: json.loads((ROOT / "src/locales" / (code + ".json")).read_text(encoding="utf-8"))
                    for code in ("pl", "en")}
@@ -110,7 +134,7 @@ class DistributionTests(unittest.TestCase):
             speech.update(("garden/more", "garden/less"))
             self.assertTrue({prefix + key for key in speech} <= ids)
             if code == "en":
-                self.assertEqual({key for key in ids if key.startswith(prefix)},
+                self.assertEqual({key for key in ids if key.startswith(prefix) and not key.startswith("en/library/")},
                                  {prefix + key for key in speech})
         catalog = json.loads((ROOT / "assets/catalog.json").read_text(encoding="utf-8"))
         self.assertTrue({"letterQ", "letterV", "letterX"} <= catalog.keys())

@@ -4,7 +4,8 @@
     "styles/boards.css",
     "styles/mobile.css",
     "styles/mixer.css",
-    "styles/garden.css"
+    "styles/garden.css",
+    "styles/library.css"
   ],
   "scripts": [
     "pwa/client.js",
@@ -23,6 +24,8 @@
     "levels/letters.js",
     "levels/numbers.js",
     "levels/garden.js",
+    "levels/library.js",
+    "render/library.js",
     "render/garden.js",
     "ui/menu.js",
     "ui/dialogs.js",

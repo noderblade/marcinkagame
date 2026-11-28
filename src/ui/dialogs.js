@@ -6,6 +6,7 @@ function hideDialog() {
 function dialog(title, icon, content, actions, closable, onClose) {
   const box = $("dialog");
   box.classList.toggle("garden-question", dialogName === "gardenQuiz");
+  box.classList.toggle("library-page", dialogName === "libraryQuiz" || dialogName === "libraryFeedback");
   box.classList.toggle("garden-summary", dialogName === "result" && !!run?.garden);
   box.innerHTML =
     '<span class="dlgicon">' +
@@ -62,6 +63,11 @@ function openHelp(origin) {
   primeAudio();
   const level = origin === "pause" ? run.level : chosen;
   const guides = {
+    13: [
+      ["basket", t("library.helpCatch"), t("library.helpCatchText")],
+      ["digit7", t("library.helpSolve"), t("library.helpSolveText")],
+      ["book", t("library.helpFact"), t("library.helpFactText")]
+    ],
     12: [
       [
         "waterCan",
@@ -216,19 +222,24 @@ function openHelp(origin) {
     ]
   ];
   const rows =
-    helpRow(
+    (level === 13 ? "" : helpRow(
       "arrows",
       t("help.move.title"),
       t("help.move.body")
-    ) + (guides[level] || regular).map((row) => helpRow(...row)).join("");
+    )) + (guides[level] || regular).map((row) => helpRow(...row)).join("");
   const letterCredits =
     level === 10 && language === "pl"
       ? '<details class="tunecredit"><summary>Nagrania samogłosek</summary><p>Polskie <a href="https://commons.wikimedia.org/wiki/File:Pl-o.ogg" target="_blank" rel="noopener">O</a> oraz <a href="https://commons.wikimedia.org/wiki/File:Pl-u.ogg" target="_blank" rel="noopener">U i Ó</a> czyta Equadus (2010). Skrócono ciszę, zwolniono tempo i wyrównano głośność. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p></details>'
       : level === 10 ? '<p class="tunecredit">' + t("help.englishLetters") + "</p>" : "";
+  const libraryCredits = level === 13
+    ? '<details class="tunecredit"><summary>' + t("library.voiceTitle") + "</summary><p>" +
+      t("library.voiceCredits") + ' <a href="https://www.openslr.org/83/" target="_blank" rel="noopener">OpenSLR 83</a> · ' +
+      '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></details>'
+    : "";
   dialog(
     t("button.help"),
     "book",
-    rows + letterCredits,
+    rows + letterCredits + libraryCredits,
     [[t("button.gotIt"), "primary", closeHelp]],
     true,
     closeHelp
@@ -241,7 +252,7 @@ function setRoundLabels(index) {
     "aria-label",
     run.garden
       ? t("canvas.garden")
-      : t("canvas.orchard")
+      : run.library ? t("library.canvas") : t("canvas.orchard")
   );
   $("pointsLabel").textContent = chapters[index].duration ? t("hud.time") : t("hud.points");
   $("levelname").textContent = t("hud.board", { number: index + 1, total: chapters.length });
@@ -348,7 +359,7 @@ function pauseDialog() {
 function pauseGame() {
   if (
     mode !== "playing" &&
-    mode !== "gardenQuiz" &&
+    mode !== "gardenQuiz" && mode !== "libraryQuiz" && mode !== "libraryFeedback" &&
     !(mode === "celebrate" && (run.digits || run.garden))
   )
     return;
@@ -373,6 +384,10 @@ function resume() {
   if (mode === "celebrate" && run.garden) Sound.gardenVictory();
   else Sound.play(run.level);
   resumeQuakeSound();
+  if (mode === "libraryQuiz" || mode === "libraryFeedback") {
+    showLibraryPage();
+    return;
+  }
   if (mode === "gardenQuiz") {
     showGardenQuestion();
     return;
@@ -391,6 +406,10 @@ function resultDialog() {
   const c = chapters[run.level],
     all = progress.done.every(Boolean);
   const firstAll = all && !run.alreadyAll;
+  if (run.library) {
+    libraryResults(firstAll);
+    return;
+  }
   if (run.garden) {
     Sound.gardenRest();
     const completion = firstAll ? "<p>" + t("outro.allCheer") + "</p>" : "";

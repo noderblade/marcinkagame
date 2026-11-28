@@ -2,7 +2,7 @@
 
 ![Marcinka carrying a basket under the smiling tree spirit](assets/art/interface/cover.webp)
 
-Marcinka runs under the branches of Drzewiec, a tree spirit who follows her with his eyes. Catch a falling apple and he grins. Let several roll away and his smile fades. This game for children is playable in Polish and English. It starts with a basket of fruit and grows into thirteen short adventures with music, spoken letters and arithmetic.
+Marcinka runs under the branches of Drzewiec, a tree spirit who follows her with his eyes. Catch a falling apple and he grins. Let several roll away and his smile fades. This game for children is playable in Polish and English. It starts with a basket of fruit and grows into fourteen short adventures with music, spoken letters and arithmetic.
 
 ## The idea
 
@@ -18,9 +18,12 @@ On first launch the game reads the browser’s preferred languages in order. It 
 | --- | --- | --- |
 | Letter Land | 32 letters including Ą, Ł and Ż. U and Ó share a pronunciation. | 26 letters including Q, V and X. The tree uses British letter names, including *zed*. |
 | Number Lab | A narrator reads the first digit, the next addend and the result in Polish. | A British English narrator reads each part as it happens. Every sum from 0 to 18 has a recorded result. |
+| The Tree Spirit’s Library | A Polish-speaking librarian reads the equation, the question and each science discovery. | A British English librarian reads the same activities. |
 | The Tree Spirit’s Garden | *Gdzie jest więcej?* and *Gdzie jest mniej?* | *Which box has more?* and *Which box has fewer?* |
 
 Changing language keeps scores and settings. During a Letter Land round, caught letters that belong to the selected alphabet still count.
+
+In the library, both voices read a whole question in one recording. Subtraction puts the larger digit first. An incorrect answer reveals the solution. The next discovery is drawn from facts the child has yet to hear in either language. After all 100, a new cycle begins. [Library science reading](docs/library-science.md)
 
 ## Build and play
 
@@ -57,6 +60,7 @@ On Windows, use `py -3` in place of `python3`. In the web version, **Ready offli
 | **Kraina literek** · Letter Land | Catch all 32 Polish letters or all 26 English letters. Drzewiec says each one. Tap his face or press **R** to hear it again. |
 | **Laboratorium cyfr** · Number Lab | Catch digits from 0 to 9 in pairs. A narrator reads each addition as you catch it, and Marcinka shows the equation in a speech bubble. Complete ten sums. |
 | **Ogród Drzewca** · The Tree Spirit’s Garden | Fill the watering can at the lake. At the sapling, choose which box has more or fewer objects. A wrong answer spills the water beside the roots. Twenty successful waterings awaken Drzewiec with a dance, fireworks and a fanfare. The round ends with the correct and incorrect answer counts. |
+| **Biblioteka Drzewca** · The Tree Spirit’s Library | Play as a blond boy collecting two digits. The bearded librarian reads an addition or subtraction and asks for its result. Choose one of four answers. Each correct answer unlocks one of 100 narrated science facts. A round contains eight puzzles, and discoveries carry over between rounds. |
 
 ## Controls
 
@@ -66,6 +70,8 @@ On Windows, use `py -3` in place of `python3`. In the web version, **Ready offli
 | Jump on the birthday and rain boards | **Space**, **↑** or **W** | Use **Jump** or **Skok**. On the birthday board you can also touch the piñata. |
 | Choose a box in the garden | **← / →**, then **Enter**, or **1 / 2** | Click or tap a box. |
 | Repeat a letter or a garden question | **R** | Tap Drzewiec’s face on the letters board or **Listen again** or **Posłuchaj ponownie** in a garden question. |
+| Answer a library puzzle | **1–4**, or **arrow keys** then **Enter** | Click or tap a result. |
+| Replay the librarian’s question or fact | **R** | Select **Listen again**. |
 | Pause | **P** or **Esc** | Use the pause button. |
 
 The mixer has separate controls for music and for effects and voices.

@@ -15,6 +15,7 @@ function syncFullButton() {
   Art.assign(button.querySelector("img"), on ? "shrink" : "full");
 }
 function handleDialogKey(e) {
+  if ((dialogName === "libraryQuiz" || dialogName === "libraryFeedback") && libraryDialogKey(e)) return;
   if (dialogName === "gardenQuiz" && gardenDialogKey(e)) return;
   if (e.key === "Tab") {
     const buttons = Array.from(

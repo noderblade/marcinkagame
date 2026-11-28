@@ -41,3 +41,16 @@ python3 scripts/render_english_voices.py /path/to/models
 ```
 
 The generator supplies pronunciations directly to the neural model. It renders short names in a sentence, isolates the names using phoneme timings and normalises the recordings before encoding. It accepts `--out PATH` to render into another directory. Kokoro’s model is distributed under Apache 2.0. [Kokoro ONNX release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) · [Apache 2.0 licence text](https://www.apache.org/licenses/LICENSE-2.0)
+
+## The Tree Spirit’s Library
+
+The librarian uses the Polish Darkman voice and a northern English male voice. Each language has 100 narrated facts, 155 complete spoken arithmetic questions and one incorrect-answer recording. The Polish training dataset is listed as CC0. The British voice is based on the Northern England speech recordings from OpenSLR 83, licensed under CC BY-SA 4.0. The English library recordings are available under that same licence. The game ships the rendered audio. [Polish model card](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/pl/pl_PL/darkman/medium/MODEL_CARD) · [English model card](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/northern_english_male/medium/MODEL_CARD) · [OpenSLR 83 and recording credits](https://www.openslr.org/83/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+The two voice directories in the linked Piper release contain an ONNX file and its matching ONNX JSON configuration. Download those four files into one directory. The generator verifies their SHA-256 checksums. To render the spoken assets, install Piper TTS 1.4.2, NumPy, ONNX Runtime and FFmpeg with libmp3lame, then run these commands from the project root.
+
+```sh
+python3 scripts/render_library_voices.py /path/to/models pl
+python3 scripts/render_library_voices.py /path/to/models en
+```
+
+The bilingual scripts for the discoveries are in `src/levels/library-facts.json`. The librarian, the library, the boy's four poses and the ten illustrated subject plates were created for this board. *Between the Pages* is an original instrumental waltz. To render the loop from its score, run `python3 scripts/render_library_music.py` with NumPy and FFmpeg with libvorbis installed. [Science references](docs/library-science.md)
