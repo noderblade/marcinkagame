@@ -64,7 +64,7 @@ function openHelp(origin) {
   const level = origin === "pause" ? run.level : chosen;
   const guides = {
     13: [
-      ["basket", t("library.helpCatch"), t("library.helpCatchText")],
+      ["basket", t("library.helpCatch"), t("library.helpCatchText", { count: libraryMaxHearts })],
       ["digit7", t("library.helpSolve"), t("library.helpSolveText")],
       ["book", t("library.helpFact"), t("library.helpFactText")]
     ],
@@ -238,7 +238,7 @@ function openHelp(origin) {
     : "";
   dialog(
     t("button.help"),
-    "book",
+    level === 13 ? "libraryPortrait" : "book",
     rows + letterCredits + libraryCredits,
     [[t("button.gotIt"), "primary", closeHelp]],
     true,
@@ -247,7 +247,7 @@ function openHelp(origin) {
 }
 function setRoundLabels(index) {
   $("goalLabel").textContent = chapters[index].label || t("hud.basket");
-  $("moodLabel").textContent = run.garden ? t("hud.can") : t("hud.mood");
+  $("moodLabel").textContent = run.library ? t("library.hearts") : run.garden ? t("hud.can") : t("hud.mood");
   canvas.setAttribute(
     "aria-label",
     run.garden
@@ -290,7 +290,7 @@ async function startGame(index) {
   document.body.classList.add("playing");
   $("jumptools").hidden = index !== 5 && index !== 8;
   $("game").classList.toggle("garden-stage", !!run.garden);
-  Art.assign($("goalIcon"), run.garden ? "waterCan" : "basket");
+  Art.assign($("goalIcon"), run.library ? "book" : run.garden ? "waterCan" : "basket");
   $("points").classList.remove("lastseconds");
   $("game").classList.toggle("jumpstage", index === 5 || index === 8);
   $("sweets").hidden = index !== 5;
@@ -332,7 +332,9 @@ function pauseDialog() {
   dialogName = "pause";
   const stats = run.transylvania
     ? mushroomCount(run.caught) + " · " + t("hud.leftTime", { time: clockText(remainingSeconds()) })
-    : (chapters[run.level].label || t("hud.basket")) + " " + run.caught + " / " + run.goal;
+    : run.library
+      ? t("library.pauseStats", { puzzles: run.caught, hearts: run.library.hearts, max: libraryMaxHearts })
+      : (chapters[run.level].label || t("hud.basket")) + " " + run.caught + " / " + run.goal;
   dialog(
     t("pause.title"),
     "pause",
@@ -365,6 +367,9 @@ function pauseGame() {
     return;
   run.resumeMode = mode;
   if (run.digits) run.digits.resumeSpeech = Sound.isSpeaking();
+  if (run.library && mode === "playing" && fruits[0] && Sound.isSpeaking()) {
+    fruits[0].spokenLanguage = null;
+  }
   mode = "paused";
   stopFrames();
   Sound.interrupt();

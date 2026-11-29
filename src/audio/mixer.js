@@ -350,6 +350,8 @@ const Sound = (() => {
       for (const letter of alphabets[language]) warmClip(speechKey(voiceKey(letter)));
     } else if (selected === "digits") {
       for (let n = 0; n <= 9; n++) warmClip(speechKey("lab/number/" + n));
+    } else if (selected === "library") {
+      for (let n = 0; n <= 9; n++) warmClip(speechKey("library/digits/" + n));
     } else if (selected === "garden") {
       for (const name of [
         speechKey("garden/more"),
@@ -469,6 +471,9 @@ const Sound = (() => {
   }
   function sayNumber(value) {
     return sayClip("digits", "lab/number/" + value, false);
+  }
+  function sayLibraryDigit(value) {
+    return sayClip("library", "library/digits/" + value, false);
   }
   function sayAddend(second) {
     return sayClip("digits", "lab/addend/" + second, false);
@@ -606,6 +611,7 @@ const Sound = (() => {
     fx,
     sayLetter,
     sayNumber,
+    sayLibraryDigit,
     sayAddend,
     sayResult,
     prepareAddition,

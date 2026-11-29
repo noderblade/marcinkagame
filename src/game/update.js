@@ -49,24 +49,24 @@ function update(dt) {
   run.shownMood += (run.mood - run.shownMood) * (1 - Math.exp(-6.5 * dt));
   updateFestival(dt);
   if (run.storm) updateStorm(dt);
-  const rocket = run.fireworks[run.fireworks.length - 1],
-    watch = rocket && run.fright <= run.t;
+  const rocket = run.fireworks[run.fireworks.length - 1];
+  const watched = (run.library && fruits[0]) || (run.fright <= run.t && rocket);
   const gardenShow = run.garden?.phase === "awake";
   const following = gardenShow
     ? gardenSkyFlowers.find((f) => f.at + 0.48 >= run.t - run.garden.awakeAt)
     : null;
-  const lookAtX = following ? following.x * W : watch ? rocket.x : player.x;
+  const lookAtX = following ? following.x * W : watched ? watched.x : player.x;
   const targetLook = clamp((lookAtX - treeX()) / Math.max(90, W * 0.34), -1, 1);
   run.look += (targetLook - run.look) * (1 - Math.exp(-8 * dt));
   const targetY = following
     ? -0.85
-    : watch
-      ? clamp((rocket.y - treeY()) / 130, -1, 1)
+    : watched
+      ? clamp((watched.y - treeY()) / (run.library ? 185 : 130), -1, 1)
       : run.digits
         ? clamp((poseGeometry().top - treeY()) / 190, 0, 1)
         : 0.24;
   run.lookY += (targetY - run.lookY) * (1 - Math.exp(-8 * dt));
-  run.react = Math.max(0, run.react - dt * 1.55);
+  run.react = Math.max(0, run.react - dt * (run.library ? 0.66 : 1.55));
   for (const p of particles) {
     p.life -= dt;
     p.x += p.vx * dt;
@@ -128,6 +128,7 @@ function update(dt) {
       f.x = f.origin + Math.sin(f.age * 21) * 2.1;
       continue;
     }
+    if (run.library) announceLibraryDigit(f);
     const previousY = f.y;
     if (f.type === "candy") {
       f.x = candyX(f, f.age);

@@ -18,7 +18,7 @@ On first launch the game reads the browser’s preferred languages in order. It 
 | --- | --- | --- |
 | Letter Land | 32 letters including Ą, Ł and Ż. U and Ó share a pronunciation. | 26 letters including Q, V and X. The tree uses British letter names, including *zed*. |
 | Number Lab | A narrator reads the first digit, the next addend and the result in Polish. | A British English narrator reads each part as it happens. Every sum from 0 to 18 has a recorded result. |
-| The Tree Spirit’s Library | A Polish-speaking librarian reads the equation, the question and each science discovery. | A British English librarian reads the same activities. |
+| The Tree Spirit’s Library | The librarian names each falling digit in Polish, reads the equation and tells a science fact after a correct answer. | A British English librarian reads the digits, puzzles and discoveries. |
 | The Tree Spirit’s Garden | *Gdzie jest więcej?* and *Gdzie jest mniej?* | *Which box has more?* and *Which box has fewer?* |
 
 Changing language keeps scores and settings. During a Letter Land round, caught letters that belong to the selected alphabet still count.
@@ -60,7 +60,7 @@ On Windows, use `py -3` in place of `python3`. In the web version, **Ready offli
 | **Kraina literek** · Letter Land | Catch all 32 Polish letters or all 26 English letters. Drzewiec says each one. Tap his face or press **R** to hear it again. |
 | **Laboratorium cyfr** · Number Lab | Catch digits from 0 to 9 in pairs. A narrator reads each addition as you catch it, and Marcinka shows the equation in a speech bubble. Complete ten sums. |
 | **Ogród Drzewca** · The Tree Spirit’s Garden | Fill the watering can at the lake. At the sapling, choose which box has more or fewer objects. A wrong answer spills the water beside the roots. Twenty successful waterings awaken Drzewiec with a dance, fireworks and a fanfare. The round ends with the correct and incorrect answer counts. |
-| **Biblioteka Drzewca** · The Tree Spirit’s Library | Play as a blond boy collecting two digits. The bearded librarian reads an addition or subtraction and asks for its result. Choose one of four answers. Each correct answer unlocks one of 100 narrated science facts. A round contains eight puzzles, and discoveries carry over between rounds. |
+| **Biblioteka Drzewca** · The Tree Spirit’s Library | Catch two digits as the librarian calls them out, then choose the sum or difference from four answers. He smiles at a catch and frowns when a digit hits the floor. You start with five hearts. Only dropped digits cost a heart, and the puzzles continue until the last heart is gone. Each correct answer unlocks one of 100 narrated science facts. Discoveries and the best score carry over between rounds. |
 
 ## Controls
 
@@ -100,3 +100,5 @@ The mixer has separate controls for music and for effects and voices.
 - **Build checks.** Run `python3 -m unittest discover -s tests` to check both targets, compare their media and validate the offline cache hashes. Use `--out PATH` on the build command to choose another output directory.
 
 The credits identify the voices in both languages and link to the source recordings, speech model, licences and optional audio tools. [Audio credits and sources](CREDITS.md)
+
+With Python Playwright and Chromium installed, the test suite also plays a library round past eight puzzles and checks the spoken digits and loss of the last heart. To use an existing Chromium binary, set `MARCINKA_CHROMIUM` to its path.

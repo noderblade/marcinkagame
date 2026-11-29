@@ -94,6 +94,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(len({fact[code] for fact in facts}), len(facts))
             prefix = ("en/" if code == "en" else "") + "library/"
             expected = {prefix + "facts/" + fact["id"] for fact in facts}
+            expected.update(prefix + "digits/" + str(digit) for digit in range(10))
             expected.add(prefix + "wrong")
             for a in range(10):
                 for b in range(10):
@@ -106,7 +107,7 @@ class DistributionTests(unittest.TestCase):
             messages = json.loads((ROOT / "src/locales" / f"{code}.json").read_text(encoding="utf-8"))
             self.assertTrue(all("library.topic." + fact["topic"] in messages for fact in facts))
         media = {key for key, _, _ in self.info["items"]}
-        self.assertTrue({"world13", "preview13", "libraryPortrait", "boyIdle", "boyStepLeft",
+        self.assertTrue({"world13", "preview13", "libraryPortrait", "libraryJoy", "librarySad", "boyIdle", "boyStepLeft",
                          "boyStepRight", "boyCatch", "music/library"} <= media)
         self.assertTrue({"libraryTopic-" + fact["topic"] for fact in facts} <= media)
 

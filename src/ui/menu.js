@@ -4,7 +4,7 @@ function renderMenu() {
   const cards = chapters.map((s, i) => {
     const picked = chosen === i;
     let detail = s.goalText || t("menu.fruitGoal", { count: s.goal });
-    if (progress.done[i])
+    if (progress.done[i] || (i === 13 && progress.best[i] > 0))
       detail = s.duration
         ? t("menu.timedRecord", { count: mushroomCount(progress.best[i]) })
         : t("menu.record", { count: progress.best[i] });
@@ -184,20 +184,22 @@ function refreshHUD() {
     if ($("points").textContent !== time) $("points").textContent = time;
     $("points").classList.toggle("lastseconds", seconds <= 10);
   }
-  const key = [run.level, run.caught, run.score, run.mood, run.garden?.phase].join("|");
+  const key = [run.level, run.caught, run.score, run.mood, run.library?.hearts, run.garden?.phase].join("|");
   if (key !== uiStamp) {
-    $("collected").textContent = timed ? run.caught : run.caught + " / " + run.goal;
+    $("collected").textContent = run.goal == null ? run.caught : run.caught + " / " + run.goal;
     if (!timed) $("points").textContent = run.score;
     if (run.garden) {
       const level = gardenWaterLabel();
       $("hearts").textContent = level;
       $("hearts").setAttribute("aria-label", t("hud.canState", { state: level }));
     } else {
-      const count = Math.round(run.mood * 10);
-      $("hearts").innerHTML = Array.from({ length: 5 }, (_, i) =>
+      const count = run.library ? run.library.hearts * 2 : Math.round(run.mood * 10);
+      $("hearts").innerHTML = Array.from({ length: run.library ? libraryMaxHearts : 5 }, (_, i) =>
         Art.markup(count >= i * 2 + 2 ? "heart" : count === i * 2 + 1 ? "halfheart" : "emptyheart")
       ).join("");
-      $("hearts").setAttribute("aria-label", t("hud.moodScore", { count }));
+      const label = run.library ? t("library.heartsLeft", { count: run.library.hearts, max: libraryMaxHearts }) :
+        t("hud.moodScore", { count });
+      $("hearts").setAttribute("aria-label", label);
     }
     uiStamp = key;
   }

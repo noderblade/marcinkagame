@@ -32,7 +32,7 @@ function readProgress() {
       ? clamp(Math.round(obj.effectsVolume), 1, 100)
       : 100,
     best: chapters.map((_, i) =>
-      Number.isFinite(obj.best?.[i]) ? clamp(Math.round(obj.best[i]), 0, 99999) : 0
+      Number.isFinite(obj.best?.[i]) ? clamp(Math.round(obj.best[i]), 0, i === 13 ? Number.MAX_SAFE_INTEGER : 99999) : 0
     ),
     librarySeen: Array.isArray(obj.librarySeen)
       ? [...new Set(obj.librarySeen.filter(id => libraryFacts.some(fact => fact.id === id)))]
@@ -106,7 +106,7 @@ function aimAt(x) {
   if (run && !run.frozenUntil && !run.knock) player.target = clamp(x, 31, W - 31);
 }
 function poseIndex() {
-  if (mode === "celebrate" || mode === "result") return run?.digits ? 0 : 5;
+  if (mode === "celebrate" || mode === "result") return run?.digits || run?.library ? 0 : 5;
   if (player.jumpZ > 1) return 6;
   if (run && run.knock) return 4;
   if (player.lift > 0.02) return 4;

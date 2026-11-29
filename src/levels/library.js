@@ -1,9 +1,18 @@
-// The librarian asks eight questions. The deck guarantees both operations in each round.
 function makeLibrary() {
   return {
     first: null, question: null, correct: 0, wrong: 0,
-    operations: shuffleItems(["plus", "minus", "plus", "minus", "plus", "minus", "plus", "minus"])
+    hearts: libraryMaxHearts, operations: []
   };
+}
+
+function nextLibraryOperation(state) {
+  if (!state.operations.length) state.operations = shuffleItems(["plus", "minus", "plus", "minus"]);
+  return state.operations.pop();
+}
+
+function announceLibraryDigit(fruit) {
+  if (fruit.spokenLanguage === language || progress.muted || !progress.effectsOn) return;
+  if (Sound.sayLibraryDigit(fruit.digit)) fruit.spokenLanguage = language;
 }
 
 function libraryQuestion(first, second, operation) {
@@ -36,6 +45,8 @@ function drawLibraryFact() {
 function catchLibraryDigit(fruit, rim) {
   const state = run.library;
   run.misses = 0;
+  run.emotion = 1;
+  run.react = 1;
   player.lift = 0.28;
   burst(fruit.x, rim, "catch");
   Sound.fx("catch", 1, fruit.x / W - 0.5);
@@ -45,7 +56,7 @@ function catchLibraryDigit(fruit, rim) {
     refreshHUD();
     return;
   }
-  state.question = libraryQuestion(state.first, fruit.digit, state.operations.pop());
+  state.question = libraryQuestion(state.first, fruit.digit, nextLibraryOperation(state));
   state.first = null;
   mode = "libraryQuiz";
   player.target = null;
@@ -54,6 +65,23 @@ function catchLibraryDigit(fruit, rim) {
   stopFrames();
   drawScene();
   showLibraryPage();
+}
+
+function missLibraryDigit(fruit, y) {
+  const state = run.library;
+  if (mode !== "playing" || state.hearts === 0) return;
+  state.hearts--;
+  run.misses++;
+  run.streak = 0;
+  run.emotion = -1;
+  run.react = 1;
+  run.spawnIn = 0.65;
+  burst(fruit.x, y, "miss");
+  Sound.fx("miss", 0, (fruit.x / W - 0.5) * 1.25);
+  refreshHUD();
+  $("hearts").children[state.hearts]?.classList.add("heart-lost");
+  $("live").textContent = $("hearts").getAttribute("aria-label");
+  if (state.hearts === 0) finishRound(t("library.outOfHearts"), "emptyheart");
 }
 
 function libraryExpression(q) {
@@ -92,14 +120,13 @@ function showLibraryPage() {
   } else {
     const won = !!q.fact;
     title = won ? t("library.topic." + q.fact.topic) : t("library.tryAgain");
-    const mark = won ? "libraryTopic-" + q.fact.topic : "libraryPortrait";
+    const mark = won ? "libraryTopic-" + q.fact.topic : "librarySad";
     body = '<div class="library-discovery"><img alt="" class="library-plate" src="' + Art.url(mark) +
       '"><div><strong class="library-solution">' + libraryExpression(q) + " = " + q.total +
       '</strong><p class="library-fact-text"></p></div></div>';
-    actions = [[run.caught === run.goal ? t("library.seeScore") : t("library.next"),
-      "primary", continueLibrary, "play"]];
+    actions = [[t("library.next"), "primary", continueLibrary, "play"]];
   }
-  dialog(title, "libraryPortrait", body + libraryControls(), actions, false);
+  dialog(title, questionPage || q.fact ? "libraryJoy" : "librarySad", body + libraryControls(), actions, false);
   const box = $("dialog");
   if (questionPage) {
     box.querySelectorAll("[data-choice]").forEach((button, index) =>
@@ -122,6 +149,7 @@ function answerLibrary(index) {
   if (correct) {
     state.correct++;
     run.score += 10;
+    progress.best[run.level] = Math.max(progress.best[run.level], run.score);
     run.streak++;
     run.longest = Math.max(run.longest, run.streak);
     q.fact = drawLibraryFact();
@@ -132,7 +160,6 @@ function answerLibrary(index) {
   }
   run.caught++;
   run.emotion = correct ? 1 : -1;
-  run.mood = clamp(run.mood + (correct ? 0.18 : -0.12), 0, 1);
   run.react = 1;
   mode = "libraryFeedback";
   refreshHUD();
@@ -147,7 +174,6 @@ function continueLibrary() {
   run.library.question = null;
   run.spawnIn = 0.48;
   mode = "playing";
-  if (run.caught === run.goal) finishRound(t("library.finished"), "book");
   refreshHUD();
   canvas.focus({preventScroll: true});
   startFrames();
@@ -183,7 +209,7 @@ function libraryResults(firstAll) {
   const results = '<div class="summaryscore">' + score(t("summary.correct"), run.library.correct) +
     score(t("summary.wrong"), run.library.wrong) + "</div>";
   const completion = firstAll ? "<p>" + t("outro.allCheer") + "</p>" : "";
-  dialog(t("library.finished"), "libraryPortrait", completion + results, [
+  dialog(t("library.finished"), "librarySad", completion + "<p>" + t("library.outOfHearts") + "</p>" + results, [
     [t("button.menu"), "primary", backHome],
     [t("button.replay"), "secondary", () => startGame(run.level), "play"]
   ], false);

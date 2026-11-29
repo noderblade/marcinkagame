@@ -52,3 +52,10 @@
 .phone-wide .library-page .library-fact-text { font-size: 15px; line-height: 1.3; }
 @media (pointer: coarse) { .library-choice kbd { display: none; } }
 @media (prefers-reduced-motion: reduce) { .library-page.narrating .dlgicon { animation: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hearts .heart-lost { animation: library-lost-heart .4s ease-out; }
+  @keyframes library-lost-heart {
+    25% { transform: translateY(-3px) rotate(-14deg) scale(1.2); }
+    65% { transform: rotate(9deg); }
+  }
+}

@@ -25,6 +25,8 @@ NUMBERS = {
 def script_lines(language):
     facts = json.loads((ROOT / "src/levels/library-facts.json").read_text("utf-8"))
     messages = json.loads((ROOT / "src/locales" / (language + ".json")).read_text("utf-8"))
+    for value, name in enumerate(NUMBERS[language]):
+        yield f"digits/{value}", name.capitalize() + "."
     for fact in facts:
         yield "facts/" + fact["id"], fact[language]
     feedback = messages["library.wrong"]

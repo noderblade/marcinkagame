@@ -1,3 +1,4 @@
+const libraryMaxHearts = 5;
 function createChapters() {
   return [
     {
@@ -179,7 +180,7 @@ function createChapters() {
       intro: t("garden.intro")
     },
     {
-      name: t("library.name"), icon: "book", goal: 8, goalText: t("library.goal"),
+      name: t("library.name"), icon: "book", goalText: t("library.goal", { count: libraryMaxHearts }),
       label: t("library.label"), types: ["digit"], base: 65, acc: 66,
       hint: t("library.hint"), intro: t("library.intro")
     }

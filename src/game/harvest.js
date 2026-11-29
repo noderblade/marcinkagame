@@ -226,15 +226,15 @@ function finishRound(message, icon) {
       ? 3.6
       : run.letters
         ? 2.0
-        : run.level === 4
-          ? 2.1
-          : 1.35;
+        : run.library
+          ? 1.8
+          : run.level === 4 ? 2.1 : 1.35;
   held.clear();
   player.target = null;
   player.speed = 0;
   player.jumpZ = 0;
   run.magic = 0;
-  progress.done[run.level] = true;
+  if (!run.library || run.library.correct > 0) progress.done[run.level] = true;
   progress.best[run.level] = Math.max(progress.best[run.level], run.score);
   saveProgress();
   if (run.garden) {
@@ -242,11 +242,15 @@ function finishRound(message, icon) {
     Sound.gardenVictory();
   } else {
     Sound.quiet();
-    if (!run.letters && !run.digits) Sound.fx("win");
+    if (!run.letters && !run.digits && !run.library) Sound.fx("win");
   }
   if (!run.digits) showToast(message, icon, 1.1);
 }
 function missFruit(f, y = FLOOR - 2) {
+  if (run.library) {
+    missLibraryDigit(f, y);
+    return;
+  }
   if (run.transylvania) {
     missMushroom(f, y);
     return;
