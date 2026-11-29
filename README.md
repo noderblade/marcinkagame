@@ -43,6 +43,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/web
 
 On Windows, use `py -3` in place of `python3`. In the web version, **Ready offline** (Polish **Gotowa offline**) in the menu means the game has finished saving its offline copy.
 
+The browser game and installed PWA check for a new release on launch, when you return to the game, when the connection comes back, and every five minutes while the game is visible. The check uses the small `sw.js` file. Unchanged media stay cached. Once the new release is ready offline, the main menu reloads automatically. An open round, quiz or dialog stays on screen until you return to the menu. Scores, discoveries and settings carry over. If a download fails, the current release remains playable and the game checks again later.
+
 ## Boards
 
 | Board | What to do |
@@ -101,4 +103,4 @@ The mixer has separate controls for music and for effects and voices.
 
 The credits identify the voices in both languages and link to the source recordings, speech model, licences and optional audio tools. [Audio credits and sources](CREDITS.md)
 
-With Python Playwright and Chromium installed, the test suite also plays a library round past eight puzzles and checks the spoken digits and loss of the last heart. To use an existing Chromium binary, set `MARCINKA_CHROMIUM` to its path.
+With Python Playwright and Chromium installed, the test suite also plays a library round past eight puzzles, checks the spoken digits and loss of the last heart, and exercises PWA upgrades across open tabs, interrupted downloads and offline launches. To use an existing Chromium binary, set `MARCINKA_CHROMIUM` to its path.

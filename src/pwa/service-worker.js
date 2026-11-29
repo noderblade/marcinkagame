@@ -63,6 +63,10 @@ self.addEventListener("activate", (event) => {
     })()
   );
 });
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "marcinka:version?")
+    event.source?.postMessage({ type: "marcinka:version", build });
+});
 self.addEventListener("fetch", (event) => {
   const request = event.request,
     address = new URL(request.url);

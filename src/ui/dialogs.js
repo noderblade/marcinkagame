@@ -2,6 +2,7 @@ function hideDialog() {
   $("scrim").hidden = true;
   $("app").inert = false;
   dialogName = "";
+  orchardApp.dialogClosed();
 }
 function dialog(title, icon, content, actions, closable, onClose) {
   const box = $("dialog");
